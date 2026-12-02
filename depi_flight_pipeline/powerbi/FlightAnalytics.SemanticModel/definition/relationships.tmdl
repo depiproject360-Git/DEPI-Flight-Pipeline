@@ -1,0 +1,73 @@
+relationship eff1ce35-3606-58d7-800a-9b319724c476
+	fromColumn: fact_booking.passenger_key
+	toColumn: dim_passenger.passenger_key
+
+relationship 35e53f70-1d79-5811-9e37-b437c31978ac
+	fromColumn: fact_booking.flight_key
+	toColumn: dim_flight.flight_key
+
+relationship c5c32197-fd54-54a5-96b7-1e2e304a1be7
+	fromColumn: fact_booking.ticket_key
+	toColumn: dim_ticket.ticket_key
+
+relationship 3553ea16-5cce-5127-85c6-635c4e5a572d
+	fromColumn: fact_booking.payment_key
+	toColumn: dim_payment.payment_key
+
+relationship cc4af56f-53ae-5e4b-9324-eea7adcb9899
+	fromColumn: fact_booking.origin_airport_key
+	toColumn: dim_airport.airport_key
+
+relationship d0037af8-7064-53d7-8359-06adc14dc766
+	isActive: false
+	fromColumn: fact_booking.destination_airport_key
+	toColumn: dim_airport.airport_key
+
+relationship 5697f10d-6332-5884-bfdb-c10150e02adc
+	fromColumn: fact_booking.travel_date_key
+	toColumn: dim_date.date_key
+
+relationship 56b6a5ce-18ba-5dea-ab43-eaf0e9273949
+	fromColumn: fact_booking.weather_key
+	toColumn: dim_weather.weather_key
+
+relationship 22fa3a9c-709d-4632-b446-a790b7fa42e2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_flight.scheduled_departure
+	toColumn: LocalDateTable_9a8e6779-ffa3-4633-93bd-4b418ed65e50.Date
+
+relationship 569768ad-37cd-4312-b92e-e9151825c396
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_flight.actual_departure
+	toColumn: LocalDateTable_00c7a380-1e4a-4a05-bc8a-ceda65e2eb86.Date
+
+relationship e45de5b5-4ccb-44ff-9255-cc9d16ff6497
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_weather.calendar_date
+	toColumn: LocalDateTable_7f0af0b1-1034-4a91-bf14-42070c53c592.Date
+
+relationship caf66241-2eef-49b5-89ef-02482b9b02b5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_weather.fetched_at
+	toColumn: LocalDateTable_bfa12cec-f462-4362-a159-301c7f1629a2.Date
+
+relationship 574d4b95-3ee2-4c90-bee1-0879bc700202
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.calendar_date
+	toColumn: LocalDateTable_144e50ff-2407-48b5-8a05-9fa79b78aa6d.Date
+
+relationship d3a40b92-4a17-4f7e-b971-a40865e06b52
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_booking.booking_timestamp
+	toColumn: LocalDateTable_44f7e2f7-c4f5-4536-9cf8-af4e904a864d.Date
+
+relationship 17000a22-3791-4083-8db4-e056a039cc6d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_booking.travel_date
+	toColumn: LocalDateTable_e0d34f96-6f7c-4dfd-9f49-1de37e1e0631.Date
+
+relationship bb6a1115-657f-444a-9a18-ab0d706c058d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: scale_gold.travel_date
+	toColumn: LocalDateTable_bef64810-b102-4c64-b3f9-d6c8561962b6.Date
+

@@ -1,0 +1,14 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>team_defense_v03_ar</title><style>@page {size:A4; margin:17mm 18mm;} body {font-family:Arial,sans-serif; font-size:14px; line-height:1.7; color:#111; direction:rtl; text-align:right;} h1 {font-size:27px; line-height:1.5; margin:10px 0 22px; color:#000;} h2 {font-size:19px; margin:17px 0 9px; color:#000; break-after:avoid;} p {margin:9px 0;} section {break-after:page;} section:last-child {break-after:auto;} table {border-collapse:collapse; width:100%; margin:12px 0; font-size:13px;} td,th {padding:7px 9px; border:1px solid #cbd0d5; vertical-align:top;} th {background:#edf0f3; font-weight:bold;} tr {break-inside:avoid;} pre {direction:ltr; text-align:left; white-space:pre-wrap; overflow-wrap:anywhere; background:#f3f4f5; padding:12px; font:11px/1.6 Consolas,monospace;} code {unicode-bidi:isolate;}</style><body><section>
+<h2>إنجي عبدالوهاب</h2>
+<p>Engy Abdelwahab</p>
+<h2>المسؤولية وسبب اختيار المشروع</h2>
+<p>Airflow وتنظيم ETL وتشغيل Talend. المشروع يوضح أن قيمة النتيجة تعتمد على ترتيب مراحل مترابطة، لذلك نحتاج dependencies وسجلات وإعادة محاولة. Airflow ينسق، و Spark يعالج، و Talend يجهز المرجع. اختيار Job قابل للتصدير يسمح بتشغيل نفس التحويل خارج Studio.</p>
+<h2>نص العرض</h2>
+<p>الـ DAG الأساسي فيه ست مهام: تحميل الجداول، تسجيل الأحداث، الطقس، تجهيز مرجع الحجز، بناء mart ، ثم نشر analytics. الجدولة يومية مع catchup=False و max_active_runs=1 ، وإعادة محاولة واحدة بعد دقيقتين. الخدمة المستمرة لا توضع كحلقة لا تنتهي داخل DAG يومي.</p>
+<p>في Talend نفتح flight_reference_etl ونفحص tJava و contexts. reference_dir هو data و output_dir هو studio_validation عند الاختبار. عند Build Job نحتفظ بالـ job و lib معًا. Airflow يستخدم التصدير الفعلي من Studio ويستبدل contexts بمسارات Linux ، ولا يرجع بصمت إلى jar المرجعي إذا التصدير ناقص.</p>
+<p>اختبار v03 له helper منفصل ويولد RunId جديدًا. إذا المحاولة فشلت لا نعتبر وجود بعض الملفات نجاحًا، ولا نمسح المحاولة لإخفائها. أول محاولتين أظهرتا صلاحية HDFS وموقع Hive غير مناسبين، وبعد إصلاح المسارين اكتمل PASS.</p>
+<h2>الديمو والتسليم</h2>
+<p>اعرض DAG graph وتشغيلًا مكتملًا بتاريخ واضح، ثم افتح Job و contexts وتصديره. لا تعد بتحديث فوري؛ تراكم ملفات streaming الصغيرة تسبب سابقًا فيبطء. سلّم لفتحي عند بيان الفرق بين اكتمال النشر و Refresh التقرير.</p>
+<h2>أسئلة متوقعة</h2>
+<p>هل timeout يعني فشل DAG ؟ لا، قد يتوقف انتظار helper بينما التنفيذ مستمر. هل healthy يعني البيانات صحيحة؟ لا، نحتاج readback ومصالحة. هل اختبارات Java تثبت Studio ؟ لا، يلزم دليل تشغيل وتصدير من التطبيق نفسه.</p>
+</section></body></html>

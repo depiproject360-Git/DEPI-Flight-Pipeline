@@ -1,0 +1,91 @@
+table dim_weather
+	lineageTag: 698e8e7c-03bc-4d0c-9f2b-c1f44582102a
+
+	column weather_key
+		dataType: string
+		isHidden
+		lineageTag: f64e1842-c9d0-4f58-97cd-4d172fd70ebb
+		summarizeBy: none
+		sourceColumn: weather_key
+
+	column airport_code
+		dataType: string
+		lineageTag: b22cacae-2116-43f0-9b35-0abe52b9a0a3
+		summarizeBy: none
+		sourceColumn: airport_code
+
+	column calendar_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: e0429eb7-d565-40ee-bc5d-48544de3de8c
+		summarizeBy: none
+		sourceColumn: calendar_date
+
+		variation Variation
+			isDefault
+			relationship: e45de5b5-4ccb-44ff-9255-cc9d16ff6497
+			defaultHierarchy: LocalDateTable_7f0af0b1-1034-4a91-bf14-42070c53c592.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column temperature_c
+		dataType: double
+		lineageTag: db9159f0-df07-465c-8158-56bc072af4a1
+		summarizeBy: sum
+		sourceColumn: temperature_c
+
+		annotation SummarizationSetBy = Automatic
+
+	column precipitation_mm
+		dataType: double
+		lineageTag: 1c9f6451-6fd1-4e12-8d26-2a5af4f0d7e8
+		summarizeBy: sum
+		sourceColumn: precipitation_mm
+
+		annotation SummarizationSetBy = Automatic
+
+	column wind_speed_kph
+		dataType: double
+		lineageTag: 96473cac-bf12-4ddc-a980-b17bf96532c9
+		summarizeBy: sum
+		sourceColumn: wind_speed_kph
+
+		annotation SummarizationSetBy = Automatic
+
+	column weather_code
+		dataType: int64
+		lineageTag: ed74a38b-bbd0-4a52-80ff-b95df4cf2a23
+		summarizeBy: sum
+		sourceColumn: weather_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column weather_source
+		dataType: string
+		lineageTag: aff14eac-2b49-4ee7-bf95-45c87a19d605
+		summarizeBy: none
+		sourceColumn: weather_source
+
+	column fetched_at
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: 2065b7e7-8762-49cd-ad81-3176c15d4ef5
+		summarizeBy: none
+		sourceColumn: fetched_at
+
+		variation Variation
+			isDefault
+			relationship: caf66241-2eef-49b5-89ef-02482b9b02b5
+			defaultHierarchy: LocalDateTable_bfa12cec-f462-4362-a159-301c7f1629a2.'Date Hierarchy'
+
+	partition dim_weather = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(AnalyticsFolder & "dim_weather.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"weather_key", type text}, {"airport_code", type text}, {"calendar_date", type date}, {"temperature_c", type number}, {"precipitation_mm", type number}, {"wind_speed_kph", type number}, {"weather_code", Int64.Type}, {"weather_source", type text}, {"fetched_at", type datetime}}, "en-US")
+				in
+				    Typed
+

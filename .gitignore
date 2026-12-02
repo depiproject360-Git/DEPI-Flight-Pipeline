@@ -1,0 +1,8 @@
+outputs/
+.venv/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+**/.pbi/cache.abf
+**/.pbi/localSettings.json

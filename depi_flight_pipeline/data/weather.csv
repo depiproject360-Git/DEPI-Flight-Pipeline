@@ -1,0 +1,5 @@
+weather_id,airport_id,date_id,temperature_c,precipitation_mm,wind_speed_kph,weather_condition
+1,1,20261101,27.5,0.0,14,Sunny
+2,2,20261102,29.0,0.0,18,Clear
+3,3,20261103,31.2,0.0,11,Hot
+4,4,20261104,28.1,0.0,21,Partly Cloudy

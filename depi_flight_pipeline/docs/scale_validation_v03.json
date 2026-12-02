@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "run_id": "scale_v03_20261129c",
+  "rows": 1000000,
+  "partitions": 8,
+  "expected": {
+    "bookings": 1000000,
+    "updates": 100000,
+    "events": 1100000
+  },
+  "actual": {
+    "bookings": 1000000,
+    "unique_bookings": 1000000,
+    "cancelled": 100000,
+    "total_fares": "250000000.00",
+    "orphans": 0
+  },
+  "expected_total_fares": 250000000,
+  "gold_groups": 56,
+  "hdfs_path": "hdfs://namenode:9000/user/hive/warehouse/flight_scale_runs/scale_v03_20261129c",
+  "stored_bytes": 25705869,
+  "files": 87,
+  "elapsed_seconds": 86.32,
+  "spark_master": "spark://spark-master:7077",
+  "spark_version": "3.5.1",
+  "scope": "Synthetic distributed batch scale path; not Kafka throughput or production HA",
+  "review_date": "2026-11-29",
+  "reference_weather_contract_tests": 11,
+  "portal_tests": 7
+}

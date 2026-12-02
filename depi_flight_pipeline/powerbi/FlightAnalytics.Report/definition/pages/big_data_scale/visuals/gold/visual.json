@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "gold",
+  "position": {
+    "x": 20,
+    "y": 540,
+    "width": 1235,
+    "height": 235,
+    "z": 0,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scale_gold"
+                    }
+                  },
+                  "Property": "run_id"
+                }
+              },
+              "queryRef": "scale_gold.run_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scale_gold"
+                    }
+                  },
+                  "Property": "travel_date"
+                }
+              },
+              "queryRef": "scale_gold.travel_date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scale_gold"
+                    }
+                  },
+                  "Property": "flight_id"
+                }
+              },
+              "queryRef": "scale_gold.flight_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scale_gold"
+                    }
+                  },
+                  "Property": "booking_status"
+                }
+              },
+              "queryRef": "scale_gold.booking_status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scale_gold"
+                    }
+                  },
+                  "Property": "bookings"
+                }
+              },
+              "queryRef": "scale_gold.bookings"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scale_gold"
+                    }
+                  },
+                  "Property": "total_fares"
+                }
+              },
+              "queryRef": "scale_gold.total_fares"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Gold aggregates - separate from operational booking measures'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

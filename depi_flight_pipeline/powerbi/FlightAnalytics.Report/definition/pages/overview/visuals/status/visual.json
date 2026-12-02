@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "status",
+  "position": {
+    "x": 645,
+    "y": 280,
+    "z": 0,
+    "height": 230,
+    "width": 610,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_booking"
+                    }
+                  },
+                  "Property": "booking_status"
+                }
+              },
+              "queryRef": "fact_booking.booking_status",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_booking"
+                    }
+                  },
+                  "Property": "Bookings"
+                }
+              },
+              "queryRef": "fact_booking.Bookings"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Booking status mix'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

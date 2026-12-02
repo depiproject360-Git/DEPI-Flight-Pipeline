@@ -1,0 +1,14 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>team_defense_v03_ar</title><style>@page {size:A4; margin:17mm 18mm;} body {font-family:Arial,sans-serif; font-size:14px; line-height:1.7; color:#111; direction:rtl; text-align:right;} h1 {font-size:27px; line-height:1.5; margin:10px 0 22px; color:#000;} h2 {font-size:19px; margin:17px 0 9px; color:#000; break-after:avoid;} p {margin:9px 0;} section {break-after:page;} section:last-child {break-after:auto;} table {border-collapse:collapse; width:100%; margin:12px 0; font-size:13px;} td,th {padding:7px 9px; border:1px solid #cbd0d5; vertical-align:top;} th {background:#edf0f3; font-weight:bold;} tr {break-inside:avoid;} pre {direction:ltr; text-align:left; white-space:pre-wrap; overflow-wrap:anywhere; background:#f3f4f5; padding:12px; font:11px/1.6 Consolas,monospace;} code {unicode-bidi:isolate;}</style><body><section>
+<h2>فتحي إبراهيم</h2>
+<p>Fathy Ebrahim</p>
+<h2>المسؤولية وسبب اختيار المشروع</h2>
+<p>Power BI والتصورات وتفسير المؤشرات. الهدف تحويل بيانات الحجز إلىأسئلة يمكن الإجابة عنها: عدد الحجوزات، توزيع الحالات، المطابقة للطقس والقيمة المحصلة وفق النموذج التجريبي. اختيار Power BI يسمح بمقاييس DAX وعلاقات وتصفية واضحة بدل تفسير ملفات خام أثناء العرض.</p>
+<h2>نص العرض</h2>
+<p>التقرير بيقرأ snapshot محفوظة من CSV ، مش stream مباشر من Kafka. لازم AnalyticsFolder يكون صحيحًا ونعمل Refresh بعد نجاح النشر. Bookings هوعدد أحدث حالات الحجز، و Cancellation Rate إلغاء حجوزات علىكل الحجوزات، مش نسبة إلغاء الرحلات.</p>
+<p>اللقطة التي راجعناها معرفها 20261129T060119932162Z: فيها 24,363 حجزًا و 6,117 إلغاء و 4,185,800 جنيه محصلة تجريبيًا. دول أرقام لقطة محددة؛ المنتج المستمر ممكن يزود العدد بعد كده. فلتر batch مرجعه 4 حجوزات وإلغاء واحد و 4,700 جنيه.</p>
+<p>Weather coverage يبين وجود مطابقة طقس يومي. On time booking rate موزون بالحجوزات علىرحلات مكتملة، وليس OTP لكل رحلة مميزة. في v03 مليون حجز موجودين فيطبقات HDFS منفصلة، وما دخلناهمش فيالتقرير القديم. للتوسع نختار Gold مجمعًا أو warehouse ونبني تقريره بدل رفع حد CSV بلا دراسة.</p>
+<h2>الديمو والتسليم</h2>
+<p>اعرض الصفحتين وفلتر source ، واذكر snapshot وتاريخها. قارِنالمؤشرات مع manifest أو query مستقلة. راجع ظهور المعرفات الكبيرة والعناوين عند العرض؛ حجم الرقم أوتنسيقه لا يغير معناه. سلّم لإبراهيم عند توثيق النتائج وتسليم النسخة.</p>
+<h2>أسئلة متوقعة</h2>
+<p>هل Collected يعني تحصيل بنك؟ لا، دفع مصطنع. هل المليون حجز ضمن 24,363 ؟ لا، اختبار منفصل. هل الطقس يثبت سبب التأخير؟ لا، مجرد إثراء ومطابقة زمنية يومية.</p>
+</section></body></html>

@@ -1,0 +1,79 @@
+table scale_gold
+	lineageTag: 2e92e48e-7270-465a-9184-7a635baa8774
+
+	measure 'Scale Bookings' = SUM(scale_gold[bookings])
+		formatString: #,0
+		lineageTag: d877c20c-9d1d-4fd8-b446-db543aadea6c
+
+	measure 'Scale Cancelled' = CALCULATE([Scale Bookings], scale_gold[booking_status] = "Cancelled")
+		formatString: #,0
+		lineageTag: 341797fd-6186-45e5-af88-631b691bc6e2
+
+	measure 'Scale Cancellation Rate' = DIVIDE([Scale Cancelled], [Scale Bookings])
+		formatString: 0.0%
+		lineageTag: b1d0a0ab-16c8-4460-9167-b2afced363e0
+
+	measure 'Scale Total Fares EGP' = SUM(scale_gold[total_fares])
+		formatString: #,0.00
+		lineageTag: dd16229d-f5a9-4f94-aea7-b98cb997f6b1
+
+	column run_id
+		dataType: string
+		lineageTag: ed04ca02-23bd-4294-a4a7-9c73eafe26aa
+		summarizeBy: none
+		sourceColumn: run_id
+
+	column travel_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 41fceaaa-28ce-4bcb-ae2a-965311d088e8
+		summarizeBy: none
+		sourceColumn: travel_date
+
+		variation Variation
+			isDefault
+			relationship: bb6a1115-657f-444a-9a18-ab0d706c058d
+			defaultHierarchy: LocalDateTable_bef64810-b102-4c64-b3f9-d6c8561962b6.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column flight_id
+		dataType: int64
+		lineageTag: b85da8eb-429f-41f8-ba6c-85406bf60b6a
+		summarizeBy: sum
+		sourceColumn: flight_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column booking_status
+		dataType: string
+		lineageTag: af524e9a-511e-4d47-9986-528b72ca8a8f
+		summarizeBy: none
+		sourceColumn: booking_status
+
+	column bookings
+		dataType: int64
+		lineageTag: 8659a6c5-66e8-4149-a755-9ed53fcb9787
+		summarizeBy: sum
+		sourceColumn: bookings
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_fares
+		dataType: decimal
+		lineageTag: eeac2cd7-56c3-425a-832e-403d1bf3c432
+		summarizeBy: sum
+		sourceColumn: total_fares
+
+		annotation SummarizationSetBy = Automatic
+
+	partition scale_gold = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(AnalyticsFolder & "scale_powerbi/scale_gold.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"run_id", type text}, {"travel_date", type date}, {"flight_id", Int64.Type}, {"booking_status", type text}, {"bookings", Int64.Type}, {"total_fares", Currency.Type}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,5 @@
+ticket_id,booking_class,seat_number,fare_type,baggage_allowance
+9001,Economy,12A,Flexible,23kg
+9002,Business,2C,Refundable,32kg
+9003,Economy,18F,Standard,23kg
+9004,Economy,21B,Flexible,23kg

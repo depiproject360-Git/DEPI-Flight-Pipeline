@@ -1,0 +1,63 @@
+table dim_passenger
+	lineageTag: 9ce8ef41-dd1e-4a8d-adb3-d8b3a15875b6
+
+	column passenger_key
+		dataType: string
+		isHidden
+		lineageTag: cc565eb6-51c8-49e3-b86d-21c9175f7635
+		summarizeBy: none
+		sourceColumn: passenger_key
+
+	column passenger_id
+		dataType: int64
+		lineageTag: 6cf06c16-8d78-4a1f-bd02-14cc52706530
+		summarizeBy: none
+		sourceColumn: passenger_id
+
+	column first_name
+		dataType: string
+		lineageTag: b786a94e-adc7-424e-aeeb-e2740308f793
+		summarizeBy: none
+		sourceColumn: first_name
+
+	column last_name
+		dataType: string
+		lineageTag: 255b7a18-84e8-4e16-9fb1-a9154a504aa1
+		summarizeBy: none
+		sourceColumn: last_name
+
+	column gender
+		dataType: string
+		lineageTag: cb7d46f6-4dae-45fb-b6d5-990ae6ed82f0
+		summarizeBy: none
+		sourceColumn: gender
+
+	column age
+		dataType: int64
+		lineageTag: d2b371c3-63fe-43ef-8640-f4e0feacf347
+		summarizeBy: none
+		sourceColumn: age
+
+	column nationality
+		dataType: string
+		lineageTag: 161d9cec-5598-4717-8056-01218e466c89
+		summarizeBy: none
+		sourceColumn: nationality
+
+	column loyalty_status
+		dataType: string
+		lineageTag: f1e7863b-302c-41fb-8924-2d0642a45772
+		summarizeBy: none
+		sourceColumn: loyalty_status
+
+	partition dim_passenger = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(AnalyticsFolder & "dim_passenger.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"passenger_key", type text}, {"passenger_id", Int64.Type}, {"first_name", type text}, {"last_name", type text}, {"gender", type text}, {"age", Int64.Type}, {"nationality", type text}, {"loyalty_status", type text}}, "en-US")
+				in
+				    Typed
+

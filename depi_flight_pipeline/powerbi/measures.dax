@@ -1,0 +1,19 @@
+Bookings = COUNTROWS(fact_booking)
+
+Cancelled Bookings = SUM(fact_booking[cancelled_count])
+
+Cancellation Rate = DIVIDE([Cancelled Bookings], [Bookings])
+
+Collected EGP = SUM(fact_booking[collected_amount_egp])
+
+Weather Coverage = DIVIDE(CALCULATE([Bookings], fact_booking[weather_available] = TRUE()), [Bookings])
+
+Complete Details = CALCULATE([Bookings], fact_booking[details_complete] = TRUE())
+
+Complete Detail Rate = DIVIDE([Complete Details], [Bookings])
+
+Average Departure Delay = AVERAGE(fact_booking[departure_delay_minutes])
+
+On Time Booking Rate = DIVIDE(SUM(fact_booking[on_time_count]), SUM(fact_booking[otp_eligible]))
+
+Mean Daily Temperature = AVERAGE(dim_weather[temperature_c])

@@ -1,0 +1,5 @@
+flight_id,flight_number,carrier_name,carrier_code,aircraft_type,origin_airport_code,destination_airport_code,scheduled_departure_time,actual_departure_time,scheduled_arrival_time,actual_arrival_time,flight_status
+1001,MS701,EgyptAir,MS,Boeing 737,CAI,HRG,2026-11-01 08:00:00,2026-11-01 08:12:00,2026-11-01 09:00:00,2026-11-01 09:05:00,Completed
+1002,MS702,EgyptAir,MS,Airbus A320,HRG,CAI,2026-11-02 10:30:00,2026-11-02 10:30:00,2026-11-02 11:30:00,2026-11-02 11:28:00,Completed
+1003,NP101,Nile Air,NP,Airbus A321,CAI,LXR,2026-11-03 14:00:00,,,2026-11-03 15:10:00,Delayed
+1004,SM120,Air Cairo,SM,Airbus A320,SSH,CAI,2026-11-04 18:30:00,2026-11-04 18:40:00,2026-11-04 19:30:00,,In Progress

@@ -1,0 +1,45 @@
+table dim_ticket
+	lineageTag: 04944809-d38c-4cfb-886c-96a703c0c6df
+
+	column ticket_key
+		dataType: int64
+		isHidden
+		lineageTag: 42dcaa61-aed9-4601-bea7-8195fc3eb01e
+		summarizeBy: none
+		sourceColumn: ticket_key
+
+	column booking_class
+		dataType: string
+		lineageTag: 1bbf9bfb-fa20-435e-bd27-613a08e13801
+		summarizeBy: none
+		sourceColumn: booking_class
+
+	column seat_number
+		dataType: string
+		lineageTag: 59b0339b-b292-4d19-a89d-a4b13eaf8fee
+		summarizeBy: none
+		sourceColumn: seat_number
+
+	column fare_type
+		dataType: string
+		lineageTag: ae338eab-4d39-41b4-9574-14087afa1e6e
+		summarizeBy: none
+		sourceColumn: fare_type
+
+	column baggage_allowance
+		dataType: string
+		lineageTag: 07d2c31e-3906-4a33-9463-b7bd2aba681c
+		summarizeBy: none
+		sourceColumn: baggage_allowance
+
+	partition dim_ticket = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(AnalyticsFolder & "dim_ticket.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"ticket_key", Int64.Type}, {"booking_class", type text}, {"seat_number", type text}, {"fare_type", type text}, {"baggage_allowance", type text}}, "en-US")
+				in
+				    Typed
+

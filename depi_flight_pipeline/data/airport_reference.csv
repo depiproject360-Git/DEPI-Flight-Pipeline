@@ -1,0 +1,13 @@
+airport_code,airport_name,city,country,latitude,longitude
+CAI,Cairo International Airport,Cairo,Egypt,30.1219,31.4056
+HRG,Hurghada International Airport,Hurghada,Egypt,27.1783,33.7994
+LXR,Luxor International Airport,Luxor,Egypt,25.6710,32.7066
+SSH,Sharm El Sheikh International Airport,Sharm El Sheikh,Egypt,27.9773,34.3949
+LAX,Los Angeles International Airport,Los Angeles,United States,33.9425,-118.4081
+JFK,John F Kennedy International Airport,New York,United States,40.6413,-73.7781
+SFO,San Francisco International Airport,San Francisco,United States,37.6213,-122.3790
+ATL,Hartsfield Jackson Atlanta International Airport,Atlanta,United States,33.6407,-84.4277
+DFW,Dallas Fort Worth International Airport,Dallas,United States,32.8998,-97.0403
+ORD,Chicago O Hare International Airport,Chicago,United States,41.9742,-87.9073
+MIA,Miami International Airport,Miami,United States,25.7959,-80.2870
+SEA,Seattle Tacoma International Airport,Seattle,United States,47.4502,-122.3088

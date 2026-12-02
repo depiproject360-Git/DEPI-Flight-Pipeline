@@ -1,0 +1,65 @@
+table dim_date
+	lineageTag: 31b1449b-d65d-42a9-adae-3b9aee40b7e1
+
+	column date_key
+		dataType: int64
+		isHidden
+		lineageTag: c33651b6-fd1a-43fe-93f6-a3b052bd9ec0
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column calendar_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 7618ff3e-22cd-4fa7-baaa-b18f2de47a1b
+		summarizeBy: none
+		sourceColumn: calendar_date
+
+		variation Variation
+			isDefault
+			relationship: 574d4b95-3ee2-4c90-bee1-0879bc700202
+			defaultHierarchy: LocalDateTable_144e50ff-2407-48b5-8a05-9fa79b78aa6d.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		lineageTag: 8dee8bed-b08f-428b-a8d1-3e02d238da5b
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		lineageTag: 73101efe-a0da-409c-8670-3d9726c2cf38
+		summarizeBy: sum
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 5540f1f6-8dbd-43a0-9a2b-383b7875ade0
+		summarizeBy: none
+		sourceColumn: month_name
+
+	column day_of_month
+		dataType: int64
+		lineageTag: fe905f50-4f5b-4164-9cbf-6a7208233a4a
+		summarizeBy: sum
+		sourceColumn: day_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(AnalyticsFolder & "dim_date.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"date_key", Int64.Type}, {"calendar_date", type date}, {"year", Int64.Type}, {"month_number", Int64.Type}, {"month_name", type text}, {"day_of_month", Int64.Type}}, "en-US")
+				in
+				    Typed
+

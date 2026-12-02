@@ -1,0 +1,58 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "scale_card_3",
+  "position": {
+    "x": 965,
+    "y": 20,
+    "width": 300,
+    "height": 125,
+    "z": 0,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scale_gold"
+                    }
+                  },
+                  "Property": "Scale Total Fares EGP"
+                }
+              },
+              "queryRef": "scale_gold.Scale Total Fares EGP"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Total fares EGP - all statuses'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

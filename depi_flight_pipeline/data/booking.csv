@@ -1,0 +1,5 @@
+booking_id,passenger_id,flight_id,ticket_id,payment_id,booking_timestamp,booking_status,fare_amount,currency
+7001,5001,1001,9001,1,2026-10-25T08:00:00Z,Confirmed,1500.00,EGP
+7002,5002,1002,9002,1,2026-10-26T09:00:00Z,Confirmed,3200.00,EGP
+7003,5003,1003,9003,2,2026-10-27T10:00:00Z,Cancelled,1100.00,EGP
+7004,5004,1004,9004,3,2026-10-28T11:00:00Z,Pending,1800.00,EGP

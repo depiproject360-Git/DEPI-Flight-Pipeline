@@ -1,0 +1,14 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>team_defense_v03_ar</title><style>@page {size:A4; margin:17mm 18mm;} body {font-family:Arial,sans-serif; font-size:14px; line-height:1.7; color:#111; direction:rtl; text-align:right;} h1 {font-size:27px; line-height:1.5; margin:10px 0 22px; color:#000;} h2 {font-size:19px; margin:17px 0 9px; color:#000; break-after:avoid;} p {margin:9px 0;} section {break-after:page;} section:last-child {break-after:auto;} table {border-collapse:collapse; width:100%; margin:12px 0; font-size:13px;} td,th {padding:7px 9px; border:1px solid #cbd0d5; vertical-align:top;} th {background:#edf0f3; font-weight:bold;} tr {break-inside:avoid;} pre {direction:ltr; text-align:left; white-space:pre-wrap; overflow-wrap:anywhere; background:#f3f4f5; padding:12px; font:11px/1.6 Consolas,monospace;} code {unicode-bidi:isolate;}</style><body><section>
+<h2>روان وهبي</h2>
+<p>Rawan Wahby</p>
+<h2>المسؤولية وسبب اختيار المشروع</h2>
+<p>تجهيز البيانات و SQL والنمذجة و Talend والتكامل. الحجوزات مناسبة لتعلم العلاقات بين الراكب والرحلة والتذكرة والدفع بدل التعامل مع جدول مسطح فقط. اختيار النموذج النجمي يجعل تحليل المؤشرات وفهم حبيبة السجل والعلاقات أسهل. Talend يتيح Job يمكن فحصه وتعديل contexts وتصديره.</p>
+<h2>نص العرض</h2>
+<p>كل booking في المرجع مربوط بمعرفات واضحة. بنرفض duplicate booking ID أو passenger غير موجود أو fare سالب أوعملة مختلفة من غير تحويل صريح. العينات الأربع بتتصالح على 7,600 جنيه أسعار، وإلغاء واحد، و 4,700 جنيه محصلة حسب الدفع التجريبي.</p>
+<p>الـ fact عندنا أحدث حالة لكل مصدر ومعرف حجز. نفس booking_id في batch و Kafka مش بيتخلط لأن source_system جزء من الهوية. البيانات القديمة اللي ناقصها ticket أو payment بتفضل Unknown ، وما بنخترعش أسعار علشان التقرير يبدو كاملًا. الطقس اليومي خارجي وله provenance ، وغياب المطابقة يظهر في coverage.</p>
+<p>في اختبار الحجم، Spark بيربط مليون سجل مصطنع بمرجع الرحلات الصغير. المفاتيح اليتيمة كانت صفر، والتجميع رجّع نفس المبلغ بعد الحفظ والقراءة. ده اختبار مستقل عن مرجع Talend الصغير وعن تحصيل الأموال.</p>
+<h2>الديمو والتسليم</h2>
+<p>اعرض booking.csv وعلاقاته واختبار رفض بيانات غير صحيحة من النسخ المعزولة. وضح الفرق بين total fares و collected amount. سلّم لأحمد سيد عند تحويل الأحداث والمرجع إلى ملفات وجداول موزعة.</p>
+<h2>أسئلة متوقعة</h2>
+<p>لماذا Unknown ؟ للحفاظ على صدق البيانات بدل تخمين علاقة غير موجودة. هل الطقس لحظة الإقلاع؟ لا، ERA5 يومي. هل كل إلغاء يسبب refund ؟ النظام لا يقدم دفتر حسابات أو refund lifecycle حقيقيًا.</p>
+</section></body></html>

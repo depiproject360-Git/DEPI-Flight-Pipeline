@@ -1,0 +1,5 @@
+date_id,calendar_date,day_of_week,day_of_month,month_number,month_name,quarter,year,is_weekend
+20261101,2026-11-01,Sunday,1,11,November,Q4,2026,true
+20261102,2026-11-02,Monday,2,11,November,Q4,2026,false
+20261103,2026-11-03,Tuesday,3,11,November,Q4,2026,false
+20261104,2026-11-04,Wednesday,4,11,November,Q4,2026,false

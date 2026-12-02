@@ -1,0 +1,5 @@
+airport_id,airport_code,airport_name,city,state,country,latitude,longitude
+1,CAI,Cairo International Airport,Cairo,Cairo,Egypt,30.1219,31.4056
+2,HRG,Hurghada International Airport,Hurghada,Red Sea,Egypt,27.1783,33.7994
+3,LXR,Luxor International Airport,Luxor,Luxor,Egypt,25.6710,32.7066
+4,SSH,Sharm El Sheikh International Airport,Sharm El Sheikh,South Sinai,Egypt,27.9773,34.3949

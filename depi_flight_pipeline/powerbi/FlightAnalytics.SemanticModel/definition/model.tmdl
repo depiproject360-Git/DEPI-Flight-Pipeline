@@ -1,0 +1,33 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["AnalyticsFolder","dim_airport","dim_passenger","dim_ticket","dim_payment","dim_flight","dim_weather","dim_date","fact_booking","scale_gold"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_airport
+ref table dim_passenger
+ref table dim_ticket
+ref table dim_payment
+ref table dim_flight
+ref table dim_weather
+ref table dim_date
+ref table fact_booking
+ref table DateTableTemplate_6045afa4-1011-4a86-a80b-0207075c6743
+ref table LocalDateTable_9a8e6779-ffa3-4633-93bd-4b418ed65e50
+ref table LocalDateTable_00c7a380-1e4a-4a05-bc8a-ceda65e2eb86
+ref table LocalDateTable_7f0af0b1-1034-4a91-bf14-42070c53c592
+ref table LocalDateTable_bfa12cec-f462-4362-a159-301c7f1629a2
+ref table LocalDateTable_144e50ff-2407-48b5-8a05-9fa79b78aa6d
+ref table LocalDateTable_44f7e2f7-c4f5-4536-9cf8-af4e904a864d
+ref table LocalDateTable_e0d34f96-6f7c-4dfd-9f49-1de37e1e0631
+ref table scale_gold
+ref table LocalDateTable_bef64810-b102-4c64-b3f9-d6c8561962b6
+

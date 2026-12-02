@@ -1,0 +1,14 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>team_defense_v03_ar</title><style>@page {size:A4; margin:17mm 18mm;} body {font-family:Arial,sans-serif; font-size:14px; line-height:1.7; color:#111; direction:rtl; text-align:right;} h1 {font-size:27px; line-height:1.5; margin:10px 0 22px; color:#000;} h2 {font-size:19px; margin:17px 0 9px; color:#000; break-after:avoid;} p {margin:9px 0;} section {break-after:page;} section:last-child {break-after:auto;} table {border-collapse:collapse; width:100%; margin:12px 0; font-size:13px;} td,th {padding:7px 9px; border:1px solid #cbd0d5; vertical-align:top;} th {background:#edf0f3; font-weight:bold;} tr {break-inside:avoid;} pre {direction:ltr; text-align:left; white-space:pre-wrap; overflow-wrap:anywhere; background:#f3f4f5; padding:12px; font:11px/1.6 Consolas,monospace;} code {unicode-bidi:isolate;}</style><body><section>
+<h2>أحمد سيد</h2>
+<p>Ahmed Sayed</p>
+<h2>المسؤولية وسبب اختيار المشروع</h2>
+<p>Spark Batch و Structured Streaming. الاختيار يتيح تنفيذ SQL على ملفات كبيرة مقسمة ومعالجة أحداث مستمرة بنفس عائلة الأدوات. Parquet تخزين عمودي مضغوط، والتقسيم حسب التاريخ يساعد القراءة المقيدة. HDFS يحمل البيانات و Hive يصف الجداول، بينما Spark ينفذ الحسابات.</p>
+<h2>نص العرض</h2>
+<p>الـ stream الحالي بيقرأ Kafka وبيحفظ Parquet مع offset و raw_payload و checkpoint. في v03 أضفنا مسار حجم مستقل يولد البيانات بـ spark.range وتعبيرات JVM ؛ مش بنبني مليون قاموس Python ولا بنعمل collect لكل الصفوف.</p>
+<p>Bronze فيه 1.1 مليون حدث. كل عاشر حجز له حدث إلغاء بإصدار أعلى. Silver يختار أعلى event_version ، فيطلع مليون حجز فريد و 100 ألف إلغاء. بعد الربط بمرجع الرحلات، Gold بيجمع حسب اليوم والرحلة والحالة في 56 مجموعة. القراءة المستقلة رجعت نفس العدد ومجموع الأسعار 250 مليون جنيه مصطنع.</p>
+<p>الاختبار أخد 86.32 ثانية في البيئة الحالية وثمانية partitions ، بنواة واحدة و executor بذاكرة 512 MiB على عامل محلي. الحجم المضغوط نحو 25.7 MB. ده دليل تنفيذ للسيناريو، مش إثبات cluster متعدد الأجهزة أو throughput في Kafka. زيادة partitions لا تعني زيادة عدد الأنوية.</p>
+<h2>الديمو والتسليم</h2>
+<p>اعرض validation.json ومسار HDFS وجداول flight_scale ، ثم قارِن Bronze و Silver و Gold. اشرح أن ملف PASS يأتي بعد قراءة المحفوظ. سلّم لإنجي عند تشغيل التحويلات وترتيب مهامها.</p>
+<h2>أسئلة متوقعة</h2>
+<p>هل v03 غير الـ mart الأصلي؟ أضاف workload معزولًا؛ النشر الحالي إلى CSV له حد 100 ألف صف. كيف نكبر؟ compaction و incremental processing و warehouse وتوزيع موارد فعلي. لماذا ليس CSV ؟ لتجنب تجميع الخام على driver والاستفادة من Parquet والتقسيم.</p>
+</section></body></html>

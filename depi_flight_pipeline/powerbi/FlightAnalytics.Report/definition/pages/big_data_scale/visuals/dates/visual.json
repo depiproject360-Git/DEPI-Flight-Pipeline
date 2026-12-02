@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "dates",
+  "position": {
+    "x": 20,
+    "y": 280,
+    "z": 0,
+    "height": 240,
+    "width": 760,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scale_gold"
+                    }
+                  },
+                  "Property": "travel_date"
+                }
+              },
+              "queryRef": "scale_gold.travel_date",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "scale_gold"
+                    }
+                  },
+                  "Property": "Scale Bookings"
+                }
+              },
+              "queryRef": "scale_gold.Scale Bookings"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bookings by date'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

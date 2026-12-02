@@ -1,0 +1,5 @@
+FROM depi-airflow-spark:local
+USER airflow
+# Preserve bytecode in the image so first-time provider discovery is not rebuilt
+# independently in every fresh webserver/scheduler container.
+RUN python -W ignore::SyntaxWarning -m compileall -q /home/airflow/.local/lib/python3.12/site-packages

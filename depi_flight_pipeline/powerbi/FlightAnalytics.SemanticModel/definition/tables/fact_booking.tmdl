@@ -1,0 +1,285 @@
+table fact_booking
+	lineageTag: 26cb8352-8b68-4898-b720-35a05e9d94b9
+
+	measure Bookings = COUNTROWS(fact_booking)
+		formatString: #,0
+		lineageTag: 01f1e764-814c-4d9d-83a6-403e2a8a1320
+
+	measure 'Cancelled Bookings' = SUM(fact_booking[cancelled_count])
+		formatString: #,0
+		lineageTag: 48d30f0f-c76c-406e-af4f-46aeef7837b4
+
+	measure 'Cancellation Rate' = DIVIDE([Cancelled Bookings], [Bookings])
+		formatString: 0.0%
+		lineageTag: c328add7-1414-411d-921e-f37e2bdd7812
+
+	measure 'Collected EGP' = SUM(fact_booking[collected_amount_egp])
+		formatString: #,0.00 "EGP"
+		lineageTag: 1a1e185e-334f-4204-af91-75369e475aca
+
+	measure 'Weather Coverage' = DIVIDE(CALCULATE([Bookings], fact_booking[weather_available] = TRUE()), [Bookings])
+		formatString: 0.0%
+		lineageTag: cc926c15-8bbf-4425-ae35-7bb70101e32c
+
+	measure 'Complete Details' = CALCULATE([Bookings], fact_booking[details_complete] = TRUE())
+		formatString: #,0
+		lineageTag: 7078c486-3995-4681-8a08-15c15c7ce36a
+
+	measure 'Complete Detail Rate' = DIVIDE([Complete Details], [Bookings])
+		formatString: 0.0%
+		lineageTag: c80f6239-48d6-460a-b179-46b955b93032
+
+	measure 'Average Departure Delay' = AVERAGE(fact_booking[departure_delay_minutes])
+		formatString: 0.0 "min"
+		lineageTag: 90c41c7f-0907-415b-877c-171d5992afa9
+
+	measure 'On Time Booking Rate' = DIVIDE(SUM(fact_booking[on_time_count]), SUM(fact_booking[otp_eligible]))
+		formatString: 0.0%
+		lineageTag: afee3bcf-90bc-4bd2-8986-2464d6309b67
+
+	measure 'Mean Daily Temperature' = AVERAGE(dim_weather[temperature_c])
+		formatString: 0.0 "C"
+		lineageTag: 03db21d6-3162-4186-a874-3169359e3463
+
+	column booking_key
+		dataType: string
+		isHidden
+		lineageTag: d3e10ee1-9543-492c-bacd-1058f2747e21
+		summarizeBy: none
+		sourceColumn: booking_key
+
+	column booking_id
+		dataType: int64
+		lineageTag: 0b0a22b9-e220-42c3-9915-af1a34b4d7eb
+		summarizeBy: sum
+		sourceColumn: booking_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_system
+		dataType: string
+		lineageTag: 749512cb-45c8-4d69-96c7-bdaaa738843b
+		summarizeBy: none
+		sourceColumn: source_system
+
+	column run_id
+		dataType: string
+		lineageTag: 032c69ce-c296-4557-9fe2-8d7241d1f933
+		summarizeBy: none
+		sourceColumn: run_id
+
+	column passenger_key
+		dataType: string
+		isHidden
+		lineageTag: 07b38ba8-b13a-410c-846c-dc6d54425ca7
+		summarizeBy: none
+		sourceColumn: passenger_key
+
+	column flight_key
+		dataType: string
+		isHidden
+		lineageTag: fd0cf601-786c-4c06-8e3d-dd4c9c12d01e
+		summarizeBy: none
+		sourceColumn: flight_key
+
+	column ticket_key
+		dataType: int64
+		isHidden
+		lineageTag: 7d221e38-6f0d-4420-95dd-941b908f127a
+		summarizeBy: none
+		sourceColumn: ticket_key
+
+	column payment_key
+		dataType: int64
+		isHidden
+		lineageTag: 80b7840b-69fa-4c31-be6c-6357648e70ec
+		summarizeBy: none
+		sourceColumn: payment_key
+
+	column booking_timestamp
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: 3298b453-b8e6-476c-b7bc-7ab7988a9310
+		summarizeBy: none
+		sourceColumn: booking_timestamp
+
+		variation Variation
+			isDefault
+			relationship: d3a40b92-4a17-4f7e-b971-a40865e06b52
+			defaultHierarchy: LocalDateTable_44f7e2f7-c4f5-4536-9cf8-af4e904a864d.'Date Hierarchy'
+
+	column booking_status
+		dataType: string
+		lineageTag: 8069a16c-b4a1-4f58-a334-52496e04a380
+		summarizeBy: none
+		sourceColumn: booking_status
+
+	column fare_amount
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 58b1b249-fd66-46a8-8a51-461ffcc63844
+		summarizeBy: sum
+		sourceColumn: fare_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency
+		dataType: string
+		lineageTag: 01177254-a517-4def-99fc-53bd1236f20a
+		summarizeBy: none
+		sourceColumn: currency
+
+	column event_id
+		dataType: string
+		isHidden
+		lineageTag: 5e33e0c1-bf43-48e6-99e4-513dbc8d870b
+		summarizeBy: none
+		sourceColumn: event_id
+
+	column kafka_offset
+		dataType: int64
+		isHidden
+		lineageTag: e8cdc04e-3e9d-4432-b2a1-a303f5a396ee
+		summarizeBy: sum
+		sourceColumn: kafka_offset
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin_airport_key
+		dataType: string
+		isHidden
+		lineageTag: 76dc76bd-dc40-4364-96e4-9da533bef299
+		summarizeBy: none
+		sourceColumn: origin_airport_key
+
+	column destination_airport_key
+		dataType: string
+		isHidden
+		lineageTag: 2ed609e5-6095-4c20-ac36-80b803113096
+		summarizeBy: none
+		sourceColumn: destination_airport_key
+
+	column travel_date_key
+		dataType: int64
+		isHidden
+		lineageTag: 158f76a5-0382-4566-a3f3-217b0fa940a0
+		summarizeBy: none
+		sourceColumn: travel_date_key
+
+	column travel_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: f1446ecf-c3c1-4743-abd0-5a7bc623e8ed
+		summarizeBy: none
+		sourceColumn: travel_date
+
+		variation Variation
+			isDefault
+			relationship: 17000a22-3791-4083-8db4-e056a039cc6d
+			defaultHierarchy: LocalDateTable_e0d34f96-6f7c-4dfd-9f49-1de37e1e0631.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column weather_key
+		dataType: string
+		isHidden
+		lineageTag: 3e685214-0b99-452f-a186-fede572c64dd
+		summarizeBy: none
+		sourceColumn: weather_key
+
+	column weather_available
+		dataType: boolean
+		lineageTag: 3d1f721b-7ed0-432c-9649-c986492da574
+		summarizeBy: none
+		sourceColumn: weather_available
+
+	column details_complete
+		dataType: boolean
+		lineageTag: 3429c0bd-80d2-48c9-a1ab-2b4ffe4b9cbf
+		summarizeBy: none
+		sourceColumn: details_complete
+
+	column booking_count
+		dataType: int64
+		lineageTag: 947fe3a0-cb28-4024-b8d0-74531a30119d
+		summarizeBy: sum
+		sourceColumn: booking_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column cancelled_count
+		dataType: int64
+		lineageTag: bb512468-f2e8-4858-8348-08e62ffa039b
+		summarizeBy: sum
+		sourceColumn: cancelled_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column collected_amount_egp
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 92273b26-7142-4531-af51-f8b6ec63e68c
+		summarizeBy: sum
+		sourceColumn: collected_amount_egp
+
+		annotation SummarizationSetBy = Automatic
+
+	column departure_delay_minutes
+		dataType: double
+		lineageTag: 348591fc-63f3-435f-8982-3ec02615f4c4
+		summarizeBy: sum
+		sourceColumn: departure_delay_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column otp_eligible
+		dataType: int64
+		lineageTag: 268a969d-82f7-4bab-9074-7404c0e84bbc
+		summarizeBy: sum
+		sourceColumn: otp_eligible
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_time_count
+		dataType: int64
+		lineageTag: 802aaf66-c389-46b7-aec0-e74817dcbddf
+		summarizeBy: sum
+		sourceColumn: on_time_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_state
+		dataType: string
+		lineageTag: 94e19c1a-3a18-495d-9588-348aac0ee609
+		summarizeBy: none
+		sourceColumn: payment_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_payment_method
+		dataType: string
+		lineageTag: 6ec3335f-60ba-41cd-a808-cff904d562e3
+		summarizeBy: none
+		sourceColumn: transaction_payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_mode
+		dataType: string
+		lineageTag: debe9708-3f8b-45cb-888c-1c0330e99aba
+		summarizeBy: none
+		sourceColumn: payment_mode
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_booking = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(AnalyticsFolder & "fact_booking.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"booking_key", type text}, {"booking_id", Int64.Type}, {"source_system", type text}, {"run_id", type text}, {"passenger_key", type text}, {"flight_key", type text}, {"ticket_key", Int64.Type}, {"payment_key", Int64.Type}, {"booking_timestamp", type datetime}, {"booking_status", type text}, {"fare_amount", Currency.Type}, {"currency", type text}, {"event_id", type text}, {"kafka_offset", Int64.Type}, {"origin_airport_key", type text}, {"destination_airport_key", type text}, {"travel_date_key", Int64.Type}, {"travel_date", type date}, {"weather_key", type text}, {"weather_available", type logical}, {"details_complete", type logical}, {"booking_count", Int64.Type}, {"cancelled_count", Int64.Type}, {"collected_amount_egp", Currency.Type}, {"departure_delay_minutes", type number}, {"otp_eligible", Int64.Type}, {"on_time_count", Int64.Type}}, "en-US")
+				in
+				    Typed
+

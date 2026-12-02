@@ -1,0 +1,5 @@
+passenger_id,first_name,last_name,gender,age,nationality,loyalty_status,has_complaints
+5001,Ahmed,Hassan,M,34,Egypt,Gold,false
+5002,Mariam,Ali,F,28,Egypt,Silver,false
+5003,Omar,Samir,M,46,Egypt,Standard,true
+5004,Nour,Ezz,F,22,Egypt,Standard,false

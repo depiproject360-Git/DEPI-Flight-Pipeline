@@ -1,0 +1,136 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "booking_table",
+  "position": {
+    "x": 20,
+    "y": 495,
+    "z": 0,
+    "height": 280,
+    "width": 1235,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_booking"
+                    }
+                  },
+                  "Property": "booking_id"
+                }
+              },
+              "queryRef": "fact_booking.booking_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_booking"
+                    }
+                  },
+                  "Property": "source_system"
+                }
+              },
+              "queryRef": "fact_booking.source_system"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_booking"
+                    }
+                  },
+                  "Property": "booking_status"
+                }
+              },
+              "queryRef": "fact_booking.booking_status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_booking"
+                    }
+                  },
+                  "Property": "fare_amount"
+                }
+              },
+              "queryRef": "fact_booking.fare_amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_booking"
+                    }
+                  },
+                  "Property": "currency"
+                }
+              },
+              "queryRef": "fact_booking.currency"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_booking"
+                    }
+                  },
+                  "Property": "weather_available"
+                }
+              },
+              "queryRef": "fact_booking.weather_available"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_booking"
+                    }
+                  },
+                  "Property": "details_complete"
+                }
+              },
+              "queryRef": "fact_booking.details_complete"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Booking trace and legacy unknown fields'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>team_defense_v03_ar</title><style>@page {size:A4; margin:17mm 18mm;} body {font-family:Arial,sans-serif; font-size:14px; line-height:1.7; color:#111; direction:rtl; text-align:right;} h1 {font-size:27px; line-height:1.5; margin:10px 0 22px; color:#000;} h2 {font-size:19px; margin:17px 0 9px; color:#000; break-after:avoid;} p {margin:9px 0;} section {break-after:page;} section:last-child {break-after:auto;} table {border-collapse:collapse; width:100%; margin:12px 0; font-size:13px;} td,th {padding:7px 9px; border:1px solid #cbd0d5; vertical-align:top;} th {background:#edf0f3; font-weight:bold;} tr {break-inside:avoid;} pre {direction:ltr; text-align:left; white-space:pre-wrap; overflow-wrap:anywhere; background:#f3f4f5; padding:12px; font:11px/1.6 Consolas,monospace;} code {unicode-bidi:isolate;}</style><body><section>
+<h2>إبراهيم نوارة</h2>
+<p>Ebrahim Nawara</p>
+<h2>المسؤولية وسبب اختيار المشروع</h2>
+<p>التوثيق والتقارير والإصدارات والتسليم. مشروع البيانات لا يكتمل بمجموعة خدمات تعمل علىجهاز صاحبها؛ يجب أن يعرف عضو آخر كيف يشغله، ومن أين تأتي الأرقام، وكيف يراجع فشلًا أوينفذ تغييرًا. Markdown يتيح مراجعة المصدر، و Word للتحرير، و PDF للمشاركة.</p>
+<h2>نص العرض</h2>
+<p>إصدار v03 بيجمع شرح المعمارية وأدوار الفريق والأدوات ونتائج مراجعة جديدة وإضافة اختبار مليون حجز. احتفظنا بالإصدارات السابقة بتاريخها. لما نعرض نتيجة بنقول أي run وأي snapshot واختبار يثبتها، بدل الخلط بين الجاهزية وصحة البيانات.</p>
+<p>راجعنا المرجع والطقس باختبارات معزولة والبوابة بقاعدة اختبار. طابقنا snapshot المنشورة في PostgreSQL مع manifest وثماني علاقات مرجعية. واختبار Spark الجديد قرأ Bronze و Silver و Gold بعد الحفظ. الطقس فياختبارات unit كان fixtures ، مش طلب API مباشر جديد، ونتيجة المليون ليست اختبار Kafka.</p>
+<p>التسليم يحتاج مصدرًا وتصدير Studio ومكتباته وتقرير Power BI وملفاتالشرح وبيانات Docker عند الحاجة. Git لا يحفظ volumes. الحزمة المحمولة القديمة لقطة بتاريخها وليست تلقائيًا إصدار v03 الجديد. كل عضو يحتفظ بإثبات عمله ويدخل تعديله عبرفرع و Pull Request وفق CONTRIBUTING.</p>
+<h2>الخاتمة والديمو</h2>
+<p>اعرض فهرس v03 ونتيجة PASS وحدودها، ثمخطة التطوير: compaction و incremental mart و warehouse وحمايةالبيئة قبلالإنتاج. رسالتنا أن المسار قابل للتتبع والمراجعة؛ حجم الاختبار والأدلة أوضح منوصف المشروع بأنه جاهز للإنتاج.</p>
+<h2>أسئلة متوقعة</h2>
+<p>هل جرى اختبارجهاز فعلي ثانٍ الآن؟ لا. هل تم تحديثالنسخة المحمولة؟ ملفات v03 منفصلة ويجب بناءحزمة جديدة صراحة. كيف نثبت مساهمةالأعضاء؟ بأدوار متفق عليها وتاريخ عمل ومراجعات وسجلات، لا بنسبة كلملف لشخص دون دليل.</p>
+</section></body></html>

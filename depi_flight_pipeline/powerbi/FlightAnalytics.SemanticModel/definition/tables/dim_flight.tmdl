@@ -1,0 +1,75 @@
+table dim_flight
+	lineageTag: bea0f43a-ce56-4c0a-9c00-2181f068d376
+
+	column flight_key
+		dataType: string
+		isHidden
+		lineageTag: 05645612-c0c9-4000-9637-28d350d841ec
+		summarizeBy: none
+		sourceColumn: flight_key
+
+	column flight_number
+		dataType: string
+		lineageTag: c5417f68-139b-4df7-b007-195b773a4463
+		summarizeBy: none
+		sourceColumn: flight_number
+
+	column carrier_name
+		dataType: string
+		lineageTag: cf5d0191-3d57-4a6d-ae76-3836c1e68358
+		summarizeBy: none
+		sourceColumn: carrier_name
+
+	column origin_airport_code
+		dataType: string
+		lineageTag: 03077524-fa03-4dad-b063-c1d4718a9a4f
+		summarizeBy: none
+		sourceColumn: origin_airport_code
+
+	column destination_airport_code
+		dataType: string
+		lineageTag: e4e98133-cb01-4a75-8821-efefa5dffa5a
+		summarizeBy: none
+		sourceColumn: destination_airport_code
+
+	column scheduled_departure
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: 6e95a664-d667-45d7-85d6-46f9d3f25062
+		summarizeBy: none
+		sourceColumn: scheduled_departure
+
+		variation Variation
+			isDefault
+			relationship: 22fa3a9c-709d-4632-b446-a790b7fa42e2
+			defaultHierarchy: LocalDateTable_9a8e6779-ffa3-4633-93bd-4b418ed65e50.'Date Hierarchy'
+
+	column actual_departure
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: 948fc2d7-c930-44bb-9a49-c604e7f0f74b
+		summarizeBy: none
+		sourceColumn: actual_departure
+
+		variation Variation
+			isDefault
+			relationship: 569768ad-37cd-4312-b92e-e9151825c396
+			defaultHierarchy: LocalDateTable_00c7a380-1e4a-4a05-bc8a-ceda65e2eb86.'Date Hierarchy'
+
+	column flight_status
+		dataType: string
+		lineageTag: 44b5767d-ef4f-47c2-8db5-abbb027d0900
+		summarizeBy: none
+		sourceColumn: flight_status
+
+	partition dim_flight = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(AnalyticsFolder & "dim_flight.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Nulls, {{"flight_key", type text}, {"flight_number", type text}, {"carrier_name", type text}, {"origin_airport_code", type text}, {"destination_airport_code", type text}, {"scheduled_departure", type datetime}, {"actual_departure", type datetime}, {"flight_status", type text}}, "en-US")
+				in
+				    Typed
+

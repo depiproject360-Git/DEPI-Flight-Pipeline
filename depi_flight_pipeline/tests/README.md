@@ -1,0 +1,44 @@
+# Flight analytics verification
+
+The scale contract boundary checks are included in unittest discovery.
+The actual distributed storage/reconciliation test is run separately with
+`scripts/run_big_data.ps1`; see [v03 scale instructions](../docs/big_data_v03.md).
+Contract unit tests alone do not establish a Spark or HDFS execution.
+
+The full DAG validates the booking star in Spark before exporting it, then the
+PostgreSQL publisher verifies file checksums, inserts the snapshot in one
+transaction, enforces primary/foreign keys and reconciles totals. These checks
+cover actual saved outputs and relationships, not just service readiness.
+
+The four synthetic seed bookings reconcile to fares 7600 EGP, one cancellation
+and collected Confirmed/Card fares 4700 EGP. Continuous Kafka totals vary by
+snapshot. Legacy events retain unknown ticket/payment/fare and unmatched weather.
+
+Run meaningful reference rejection tests from the repository root using Python
+3.12 and a Java 11+ runtime on PATH:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s depi_flight_pipeline/tests -v
+```
+
+If Java is not on PATH, set `JAVA_EXE` to the absolute `java.exe` path for the
+current PowerShell session. The tests execute the real packaged Java class and
+reject duplicate booking IDs, orphan passenger references, negative fare and
+mixed currency in isolated synthetic copies. They do not validate Studio import.
+
+For end-to-end execution, run `scripts/refresh_flight_analytics.ps1` from the
+flight component root, then refresh and inspect the Power BI report. The existing
+`scripts/validate_streaming.ps1` additionally tests a bounded 10+5-event Kafka
+restart scenario and now runs the expanded DAG as part of its check.
+
+The weather suite also verifies explicit provenance replay without network calls,
+preservation of acquisition time, and rejection of a mismatched request URL.
+
+`test_scale_serving.py` checks that the Power BI publication gate rejects
+mismatched bookings, fare totals, cancellations, group counts, empty snapshots
+and snapshots over the 10,000-group serving limit. Distributed publication is
+validated separately against persisted HDFS Gold; see the Power BI README.
+
+Booking API/outbox/concurrency/HTTP integration checks live in
+[booking_portal/test_portal.py](../booking_portal/test_portal.py) and use an
+isolated PostgreSQL database. See the [portal validation instructions](../booking_portal/README.md#validation).

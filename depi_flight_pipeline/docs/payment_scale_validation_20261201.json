@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "run_id": "payments_20261201_v2",
+  "rows": 1000000,
+  "partitions": 8,
+  "expected": {
+    "bookings": 1000000,
+    "refunded": 100000,
+    "expired": 100000,
+    "failed": 100000,
+    "paid": 700000,
+    "unique_events": 2200000,
+    "duplicate_events": 50000
+  },
+  "bronze_events": 2250000,
+  "actual": {
+    "bookings": 1000000,
+    "unique_bookings": 1000000,
+    "collected_minor": 130500000000,
+    "refunded_minor": 23500000000
+  },
+  "states": {
+    "Failed": 100000,
+    "Paid": 700000,
+    "Refunded": 100000,
+    "Expired": 100000
+  },
+  "gold_groups": 70,
+  "hdfs_path": "hdfs://namenode:9000/user/hive/warehouse/payment_scale_runs/payments_20261201_v2",
+  "stored_bytes": 50795776,
+  "files": 87,
+  "elapsed_seconds": 143.45,
+  "spark_master": "spark://spark-master:7077",
+  "scope": "Synthetic distributed batch benchmark. Not bank transactions, Kafka throughput, or production HA."
+}

@@ -1,0 +1,10 @@
+{
+  "dim_airport": "airport_key string,airport_name string,city string,country string,latitude double,longitude double",
+  "dim_passenger": "passenger_key string,passenger_id int,first_name string,last_name string,gender string,age int,nationality string,loyalty_status string",
+  "dim_ticket": "ticket_key int,booking_class string,seat_number string,fare_type string,baggage_allowance string",
+  "dim_payment": "payment_key int,payment_method string,payment_status string",
+  "dim_flight": "flight_key string,flight_number string,carrier_name string,origin_airport_code string,destination_airport_code string,scheduled_departure timestamp,actual_departure timestamp,flight_status string",
+  "dim_weather": "weather_key string,airport_code string,calendar_date date,temperature_c double,precipitation_mm double,wind_speed_kph double,weather_code int,weather_source string,fetched_at timestamp",
+  "dim_date": "date_key int,calendar_date date,year int,month_number int,month_name string,day_of_month int",
+  "fact_booking": "booking_key string,booking_id bigint,source_system string,run_id string,passenger_key string,flight_key string,ticket_key int,payment_key int,booking_timestamp timestamp,booking_status string,fare_amount decimal(12;2),currency string,event_id string,kafka_offset bigint,origin_airport_key string,destination_airport_key string,travel_date_key int,travel_date date,weather_key string,weather_available boolean,details_complete boolean,booking_count int,cancelled_count int,collected_amount_egp decimal(12;2),departure_delay_minutes decimal(27;6),otp_eligible int,on_time_count int"
+}

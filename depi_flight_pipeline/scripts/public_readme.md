@@ -1,0 +1,36 @@
+# DEPI Flight Pipeline — Rahhal
+
+Public source snapshot of the DEPI flight booking and data engineering project.
+Read [the complete project guide](depi_flight_pipeline/README.md) and
+[the Arabic team handbook](depi_flight_pipeline/docs/team_handbook_ar.md).
+
+Includes the HTML booking/payment sandbox, Docker Compose, Kafka, Spark, HDFS,
+Hive, Airflow DAG, Talend job/import files, Power BI project, synthetic CSVs,
+tests, documentation and presentation files.
+
+This repository is publicly readable and downloadable. Public access does not
+grant permission to push changes. The running portal is local to the owner's
+computer; this GitHub link does not host the API, containers or live Power BI.
+
+## Setup
+
+Start with [prerequisites and full setup](depi_flight_pipeline/README.md).
+Docker Desktop with Linux containers, the documented images and a Talend Studio
+standalone export are required for a fresh full installation. Generated Docker
+volumes, databases, analytics caches, secrets, installed applications and the
+private Studio workspace are deliberately excluded. Create sandbox secrets using
+the [portal setup](depi_flight_pipeline/booking_portal/README.md).
+
+For Python validation on Windows, create `.venv` with `py -3.12 -m venv .venv`.
+Flight contract tests use the standard library and Java as documented in
+[tests](depi_flight_pipeline/tests/README.md); container dependencies are installed
+by the Dockerfiles. Do not install Airflow into the Windows Python environment.
+
+For an already configured installation, double-click `open_rahhal_project.cmd`.
+See [desktop launcher setup](depi_flight_pipeline/scripts/README.md) for local
+paths. A fresh clone must supply its own Talend/JDK/workspace paths and build
+the export first. Power BI needs its `AnalyticsFolder` parameter set to the
+new machine's analytics export folder and a separate Desktop Refresh.
+
+Automatic publication mirrors saved source files from the owner's checkout;
+it does not publish runtime data. See [publication behavior](depi_flight_pipeline/scripts/README.md#public-github-synchronization).

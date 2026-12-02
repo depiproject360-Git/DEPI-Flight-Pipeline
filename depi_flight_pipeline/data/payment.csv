@@ -1,0 +1,4 @@
+payment_id,payment_method,payment_status
+1,Card,Paid
+2,Cash,Not Collected
+3,Wallet,Pending

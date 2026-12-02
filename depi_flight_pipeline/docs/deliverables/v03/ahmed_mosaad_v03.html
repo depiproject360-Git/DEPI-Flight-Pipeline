@@ -1,0 +1,15 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>team_defense_v03_ar</title><style>@page {size:A4; margin:17mm 18mm;} body {font-family:Arial,sans-serif; font-size:14px; line-height:1.7; color:#111; direction:rtl; text-align:right;} h1 {font-size:27px; line-height:1.5; margin:10px 0 22px; color:#000;} h2 {font-size:19px; margin:17px 0 9px; color:#000; break-after:avoid;} p {margin:9px 0;} section {break-after:page;} section:last-child {break-after:auto;} table {border-collapse:collapse; width:100%; margin:12px 0; font-size:13px;} td,th {padding:7px 9px; border:1px solid #cbd0d5; vertical-align:top;} th {background:#edf0f3; font-weight:bold;} tr {break-inside:avoid;} pre {direction:ltr; text-align:left; white-space:pre-wrap; overflow-wrap:anywhere; background:#f3f4f5; padding:12px; font:11px/1.6 Consolas,monospace;} code {unicode-bidi:isolate;}</style><body><section>
+<h1>شرح الفريق لمشروع الطيران</h1>
+<p>الإصدار v03 في 29 نوفمبر 2026</p>
+<h2>أحمد مساعد</h2>
+<p>Ahmed Mosaad</p>
+<h2>المسؤولية وسبب اختيار المشروع</h2>
+<p>قيادة الفريق و Kafka والتحميل والتكامل والعرض. المشروع يربط سيناريو حجز واضحًا بمشكلات هندسية حقيقية مثل التكرار وإعادة المحاولة وتغير الحالة. مبرر اختيار Kafka هو فصل الحفظ التشغيلي عن المعالجة التحليلية مع إمكانية إعادة قراءة الأحداث. اختيار الأدوات تابع لمسار البيانات، وليس هدفًا لزيادة عدد الشعارات في العرض.</p>
+<h2>نص العرض</h2>
+<p>مشروعنا رحّال بيبدأ من واجهة حجز بالعربي أوالإنجليزي. خدمة Python بتحفظ الحجز والحدث في PostgreSQL داخل معاملة واحدة. بعدها outbox بينشر الحدث في Kafka وينتظر ACK. لو Kafka اتعطل، الحجز مش بيتشال والحدث يفضل لإعادة المحاولة. مفتاح Idempotency بيحمي إنشاء الحجز لما نفس الطلب يتكرر.</p>
+<p>الـ ACK معناه إن الوسيط استلم الحدث، مش إن Power BI اتحدث. بعده Spark بيحفظ في HDFS ، و Airflow بيشغل التحليلات، وبعدين التقرير بيعمل Refresh. في v03 أضفنا اختبار مليون حجز منفصل علشان نقيس الحفظ والمعالجة المقسمة، من غير ما نخلط بيانات الاختبار مع حجوزات الواجهة.</p>
+<h2>الديمو والتسليم للعضو التالي</h2>
+<p>اعرض الواجهة وسجل حجز تجريبي محفوظ، ثم اشرح outbox وموضع Kafka في المعمارية. لا توقف الوسيط أوتحذف checkpoint أثناء عرض مشترك. سلّم لروان عند سؤال ما الذي يجعل بيانات الحجز صحيحة ومترابطة.</p>
+<h2>أسئلة متوقعة</h2>
+<p>هل النظام شركة طيران حقيقية؟ لا؛ الرحلات والركاب والدفع تجريبيون. هل الحجز يصل فورًا للتقرير؟ لا؛ هناك حدود freshness بين الحفظ والنشر والمعالجة والتقرير. هل مليون حجز يعني مليون رسالة Kafka مختبرة؟ لا؛ اختبار الحجم الجديد Batch داخل Spark.</p>
+</section></body></html>
