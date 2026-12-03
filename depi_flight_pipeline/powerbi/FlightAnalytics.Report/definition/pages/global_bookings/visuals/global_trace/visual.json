@@ -1,0 +1,136 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "global_trace",
+  "position": {
+    "x": 20,
+    "y": 525,
+    "width": 1235,
+    "height": 250,
+    "z": 0,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "global_gold"
+                    }
+                  },
+                  "Property": "run_id"
+                }
+              },
+              "queryRef": "global_gold.run_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "global_gold"
+                    }
+                  },
+                  "Property": "flight_id"
+                }
+              },
+              "queryRef": "global_gold.flight_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "global_gold"
+                    }
+                  },
+                  "Property": "origin_country"
+                }
+              },
+              "queryRef": "global_gold.origin_country"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "global_gold"
+                    }
+                  },
+                  "Property": "destination_country"
+                }
+              },
+              "queryRef": "global_gold.destination_country"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "global_gold"
+                    }
+                  },
+                  "Property": "booking_status"
+                }
+              },
+              "queryRef": "global_gold.booking_status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "global_gold"
+                    }
+                  },
+                  "Property": "bookings"
+                }
+              },
+              "queryRef": "global_gold.bookings"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "global_gold"
+                    }
+                  },
+                  "Property": "total_fares"
+                }
+              },
+              "queryRef": "global_gold.total_fares"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'International Gold trace - all fares in scenario EGP'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

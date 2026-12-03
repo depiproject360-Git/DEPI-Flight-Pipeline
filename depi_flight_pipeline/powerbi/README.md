@@ -1,5 +1,19 @@
 # Flight analytics Power BI report
 
+## International synthetic bookings (3 December 2026)
+
+The additive `global_gold` table and **Global Bookings - Synthetic** page import
+`AnalyticsFolder & "global_powerbi/global_gold.csv"`. The latest validated run
+contains 5,000,000 bookings across 104 routes and 20 origin countries, served as
+3,120 weighted aggregate rows. Measures sum bookings, collections and completed
+refunds; the cancellation rate is weighted by bookings. Scenario currency is EGP.
+This dataset is separate from operational portal totals and the older scale page.
+See [generation and evidence](../docs/global_bookings.md).
+
+Reopen `FlightAnalytics.pbip` after the definition update, then Refresh and Save.
+The new page's JSON and source CSV were validated; its current Desktop rendering
+has not yet been verified. Previous Desktop checks below apply to earlier pages.
+
 ## Big Data scale page (29 November 2026)
 
 The existing report now includes **Big Data - Synthetic Scale**, importing

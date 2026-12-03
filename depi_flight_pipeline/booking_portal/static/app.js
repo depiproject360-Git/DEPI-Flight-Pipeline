@@ -25,10 +25,10 @@ function showPage(page) {
   $('page-title').textContent=t(page==='explore'?'وجهتك القادمة، أقرب.':'حجوزاتي، بكل وضوح.');
   document.querySelectorAll('.nav').forEach(b=>{b.classList.toggle('active',b.dataset.page===page);b.setAttribute('aria-current',b.dataset.page===page?'page':'false');});
 }
-function flightDate(f) {return new Date(f.scheduled_departure_utc).toLocaleString(locale(),{timeZone:'Africa/Cairo',month:'long',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'});}
+function flightDate(f) {return new Date(f.scheduled_departure_utc).toLocaleString(locale(),{timeZone:f.departure_timezone||'Africa/Cairo',timeZoneName:'short',month:'long',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'});}
 function renderFlights() {
-  const dest=$('destination').value;
-  $('flights').innerHTML=state.catalog.flight.filter(f=>!dest||f.destination_airport_code===dest).map(f=>`<article class="flight-card"><div class="flight-top"><span class="airline"><span class="airline-mark">✈</span>${esc(f.carrier_name)}</span><span dir="ltr">${esc(f.flight_number)}</span></div><div class="flight-route"><div class="airport-code">${esc(f.origin_airport_code)}<small>${esc(t(names[f.origin_airport_code]))}</small></div><div class="route-line"><i></i><small>${esc(t('رحلة مرجعية مباشرة'))}</small></div><div class="airport-code">${esc(f.destination_airport_code)}<small>${esc(t(names[f.destination_airport_code]))}</small></div></div><p class="fine-print">${esc(flightDate(f))} · ${esc(t('بتوقيت القاهرة'))}</p><div class="flight-bottom"><span class="price"><small>${esc(t('السعر التجريبي يبدأ من'))}</small>1,500 <small>${esc(t('جنيه مصري / راكب'))}</small></span><button class="primary book-flight" data-id="${esc(f.flight_id)}">${esc(t('اختيار الرحلة'))}</button></div></article>`).join('')||`<div class="empty">${esc(t('لا توجد رحلات بهذه الوجهة.'))}</div>`;
+  const dest=$('destination').value; const origin=$('origin').value; const country=$('country').value;
+  $('flights').innerHTML=state.catalog.flight.filter(f=>(!dest||f.destination_airport_code===dest)&&(!origin||f.origin_airport_code===origin)&&(!country||state.catalog.airport_reference.find(a=>a.airport_code===f.destination_airport_code)?.country===country)).slice().sort((a,b)=>Number(b.flight_id)-Number(a.flight_id)).map(f=>`<article class="flight-card"><div class="flight-top"><span class="airline"><span class="airline-mark">✈</span>${esc(f.carrier_name)}</span><span dir="ltr">${esc(f.flight_number)}</span></div><div class="flight-route"><div class="airport-code">${esc(f.origin_airport_code)}<small>${esc(t(names[f.origin_airport_code]))}</small></div><div class="route-line"><i></i><small>${esc(t('رحلة مرجعية مباشرة'))}</small></div><div class="airport-code">${esc(f.destination_airport_code)}<small>${esc(t(names[f.destination_airport_code]))}</small></div></div><p class="fine-print">${esc(flightDate(f))} · ${esc(t('Departure airport local time'))}</p><div class="flight-bottom"><span class="price"><small>${esc(t('السعر التجريبي يبدأ من'))}</small>${money(f.economy_egp)} <small>${esc(t('جنيه مصري / راكب'))}</small></span><button class="primary book-flight" data-id="${esc(f.flight_id)}">${esc(t('اختيار الرحلة'))}</button></div></article>`).join('')||`<div class="empty">${esc(t('لا توجد رحلات بهذه الوجهة.'))}</div>`;
 }
 function passenger(id) {const p=state.catalog.passenger.find(p=>p.passenger_id===String(id));return p?`${p.first_name} ${p.last_name}`:t('راكب تجريبي');}
 function renderBookings() {
@@ -55,7 +55,7 @@ async function refresh() {
 }
 function renderCatalog() {
   if(!state.catalog)return;
-  const selected=Object.fromEntries(['passenger','ticket','payment','destination'].map(id=>[id,$(id).value]));
+  const selected=Object.fromEntries(['passenger','ticket','payment','destination','origin','country'].map(id=>[id,$(id).value]));
   $('passenger').innerHTML=state.catalog.passenger.map(p=>`<option value="${esc(p.passenger_id)}">${esc(p.first_name)} ${esc(p.last_name)}</option>`).join('');
   $('ticket').innerHTML=state.catalog.ticket.map(item=>`<option value="${esc(item.ticket_id)}">${esc(t(item.booking_class))} · ${esc(t(item.fare_type))} · ${esc(item.baggage_allowance)}</option>`).join('');
   const methods={Card:'فيزا / Mastercard · Sandbox بدون خصم أموال',Cash:'نقدي · في انتظار التحصيل'};
@@ -63,19 +63,23 @@ function renderCatalog() {
   $('destination').replaceChildren(new Option(t('كل الوجهات'),''));
   [...new Set(state.catalog.flight.map(f=>f.destination_airport_code))].forEach(code=>$('destination').add(new Option(t(names[code]||code),code)));
   for(const [id,value] of Object.entries(selected))if([...$(id).options].some(o=>o.value===value))$(id).value=value;
+  for(const a of state.catalog.airport_reference)if(!names[a.airport_code])names[a.airport_code]=a.city;
+  for(const id of ['origin','country']){const keep=selected[id];$(id).replaceChildren(new Option(t(id==='origin'?'All departure airports':'All countries'),''));const values=id==='origin'?[...new Set(state.catalog.flight.map(f=>f.origin_airport_code))]:[...new Set(state.catalog.airport_reference.filter(a=>state.catalog.flight.some(f=>f.destination_airport_code===a.airport_code)).map(a=>a.country))];values.sort().forEach(v=>$(id).add(new Option(id==='origin'?`${names[v]||v} (${v})`:t(v),v)));if(values.includes(keep))$(id).value=keep;}
   renderFlights();renderBookings();
 }
+function selectedFare(){return state.flight?($('ticket').value==='9002'?state.flight.business_egp:state.flight.economy_egp):1500;}
 function renderDialog() {
+  $('total-price').textContent=`${money(selectedFare())} EGP`;
   if(state.flight){$('dialog-route').textContent=`${t(names[state.flight.origin_airport_code])} — ${t(names[state.flight.destination_airport_code])}`;$('dialog-date').textContent=flightDate(state.flight);}
   $('submit-booking').textContent=t($('submit-booking').disabled?'جارٍ حفظ الحجز…':'تأكيد الحجز التجريبي');
   for(const [id,key] of Object.entries(state.errors))$(id).textContent=t(key);
 }
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-$('destination').addEventListener('change',renderFlights);$('search').addEventListener('input',renderBookings);
+['destination','origin','country'].forEach(id=>$(id).addEventListener('change',renderFlights));$('search').addEventListener('input',renderBookings);
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{state.status=b.dataset.status;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderBookings();}));
 $('flights').addEventListener('click',e=>{const b=e.target.closest('.book-flight');if(!b)return;state.flight=state.catalog.flight.find(f=>f.flight_id===b.dataset.id);state.key=crypto.randomUUID();formError('form-error');renderDialog();$('booking-dialog').showModal();});
 $('close-dialog').addEventListener('click',()=>$('booking-dialog').close());
-$('ticket').addEventListener('change',()=>{$('total-price').textContent=`${$('ticket').value==='9002'?'3,200':'1,500'} EGP`;});
+$('ticket').addEventListener('change',renderDialog);
 ['passenger','ticket','payment'].forEach(id=>$(id).addEventListener('change',()=>{state.key=crypto.randomUUID();}));
 $('booking-form').addEventListener('submit',async e=>{
   e.preventDefault();const button=$('submit-booking');button.disabled=true;formError('form-error');renderDialog();

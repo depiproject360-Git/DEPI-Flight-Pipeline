@@ -1,0 +1,58 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "global_card_3",
+  "position": {
+    "x": 965,
+    "y": 20,
+    "width": 300,
+    "height": 125,
+    "z": 0,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "global_gold"
+                    }
+                  },
+                  "Property": "Global Cancellation Rate"
+                }
+              },
+              "queryRef": "global_gold.Global Cancellation Rate"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Booking cancellations'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

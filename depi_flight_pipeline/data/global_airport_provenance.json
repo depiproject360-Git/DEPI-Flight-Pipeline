@@ -1,0 +1,8 @@
+{
+  "source": "https://raw.githubusercontent.com/datasets/airport-codes/main/archive/data.csv",
+  "source_sha256": "e58eba02c17ac4eff25b6b08ee15f9185c3eb15c77b7b44023004aee3f3af923",
+  "fetched_at": "2026-12-02T12:35:23.967716+00:00",
+  "attribution": "OurAirports via datasets/airport-codes; airport references only. Schedules and fares are fictional.",
+  "license": "Public domain airport reference data",
+  "timezones": "Explicit IANA mapping maintained in build_global_catalog.py"
+}

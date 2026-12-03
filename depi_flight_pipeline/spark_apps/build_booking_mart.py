@@ -64,12 +64,18 @@ def main():
             'flight_ref': ('flight.csv', 'flight_id int, flight_number string, carrier_name string, carrier_code string, aircraft_type string, origin_airport_code string, destination_airport_code string, scheduled_departure_time string, actual_departure_time string, scheduled_arrival_time string, actual_arrival_time string, flight_status string'),
             'ticket_ref': ('ticket.csv', 'ticket_id int, booking_class string, seat_number string, fare_type string, baggage_allowance string'),
             'payment_ref': ('payment.csv', 'payment_id int, payment_method string, payment_status string'),
-            'airport_ref': ('airport_reference.csv', 'airport_code string, airport_name string, city string, country string, latitude double, longitude double'),
+            'airport_ref': ('airport_reference.csv', 'airport_code string, airport_name string, city string, country string, latitude double, longitude double, timezone string, region string'),
         }
         for view, (filename, ddl) in inputs.items():
             schema = T._parse_datatype_string(ddl)
             path = EXPORT / 'booking_prepared.csv' if view == 'booking_ref' else REFERENCE / filename
-            local_csv(spark, path, schema).createOrReplaceTempView(view)
+            frame = local_csv(spark, path, schema)
+            extra = {'flight_ref': 'international_flight.csv', 'passenger_ref': 'international_passenger.csv'}.get(view)
+            if extra and (REFERENCE / extra).exists():
+                frame = frame.unionByName(local_csv(spark, REFERENCE / extra, schema))
+            frame.createOrReplaceTempView(view)
+        local_csv(spark, EXPORT/'international_booking_prepared.csv',
+            T._parse_datatype_string(inputs['booking_ref'][1])).createOrReplaceTempView('international_booking_ref')
         weather_schema = T._parse_datatype_string('airport_code string, calendar_date date, temperature_c double, precipitation_mm double, wind_speed_kph double, weather_code int, weather_source string, fetched_at timestamp')
         local_csv(spark, EXPORT / 'weather_external.csv', weather_schema).createOrReplaceTempView('weather_source')
         spark.catalog.refreshTable(TABLE_NAME)
@@ -124,6 +130,13 @@ def main():
             cast(NULL as string) event_id, cast(NULL as long) kafka_offset
           FROM booking_ref b
           UNION ALL
+          SELECT concat('international:',cast(b.booking_id as string)),b.booking_id,
+            'international_reference','global_reference_seed',
+            concat('ref:',cast(b.passenger_id as string)),concat('ref:',cast(b.flight_id as string)),
+            b.ticket_id,b.payment_id,b.booking_timestamp,b.booking_status,b.fare_amount,b.currency,
+            cast(NULL as string),cast(NULL as string),'synthetic_international',cast(NULL as string),cast(NULL as long)
+          FROM international_booking_ref b
+          UNION ALL
           SELECT concat('kafka:', cast(booking_id as string)), booking_id, 'kafka', run_id,
             CASE WHEN contract_version=2 THEN concat('ref:', cast(passenger_id as string))
               ELSE concat('legacy:', sha2(concat_ws('|',cast(passenger_id as string),first_name,last_name,gender,cast(age as string)),256)) END,
@@ -146,10 +159,10 @@ def main():
         dims['dim_payment'] = spark.sql("SELECT payment_id payment_key, payment_method, payment_status FROM payment_ref UNION ALL SELECT 0,'Unknown','Unknown'")
         dims['dim_flight'] = spark.sql('''SELECT concat('ref:',cast(flight_id as string)) flight_key,
             flight_number,carrier_name,origin_airport_code,destination_airport_code,
-            to_utc_timestamp(to_timestamp(scheduled_departure_time),'Africa/Cairo') scheduled_departure,
-            to_utc_timestamp(to_timestamp(actual_departure_time),'Africa/Cairo') actual_departure,
+            to_utc_timestamp(to_timestamp(scheduled_departure_time),coalesce(a.timezone,'Africa/Cairo')) scheduled_departure,
+            to_utc_timestamp(to_timestamp(actual_departure_time),coalesce(a.timezone,'Africa/Cairo')) actual_departure,
             flight_status
-          FROM flight_ref
+          FROM flight_ref LEFT JOIN airport_ref a ON flight_ref.origin_airport_code=a.airport_code
           UNION ALL SELECT DISTINCT concat('legacy:',sha2(concat_ws('|',flight_number,carrier_name,origin_airport_code,destination_airport_code,cast(scheduled_departure as string)),256)),
             flight_number,carrier_name,origin_airport_code,destination_airport_code,
             scheduled_departure,cast(NULL as timestamp),'Unknown'
@@ -163,8 +176,8 @@ def main():
         dims['dim_weather'].createOrReplaceTempView('weather_dimension')
         fact = spark.sql('''SELECT b.*, f.origin_airport_code origin_airport_key,
             f.destination_airport_code destination_airport_key,
-            cast(date_format(from_utc_timestamp(f.scheduled_departure,'Africa/Cairo'),'yyyyMMdd') as int) travel_date_key,
-            to_date(from_utc_timestamp(f.scheduled_departure,'Africa/Cairo')) travel_date,
+            cast(date_format(from_utc_timestamp(f.scheduled_departure,coalesce(a.timezone,'Africa/Cairo')),'yyyyMMdd') as int) travel_date_key,
+            to_date(from_utc_timestamp(f.scheduled_departure,coalesce(a.timezone,'Africa/Cairo'))) travel_date,
             coalesce(w.weather_key,'Unknown') weather_key,
             (w.weather_key IS NOT NULL) weather_available,
             (b.ticket_key<>0 AND b.payment_key<>0 AND b.fare_amount IS NOT NULL) details_complete,
@@ -179,8 +192,9 @@ def main():
             cast(CASE WHEN f.flight_status='Completed' AND f.actual_departure IS NOT NULL
               AND (unix_timestamp(f.actual_departure)-unix_timestamp(f.scheduled_departure))<=900 THEN 1 ELSE 0 END as int) on_time_count
           FROM booking_base b JOIN flight_dimension f ON b.flight_key=f.flight_key
+          LEFT JOIN airport_ref a ON a.airport_code=f.origin_airport_code
           LEFT JOIN weather_dimension w ON w.airport_code=f.origin_airport_code
-            AND w.calendar_date=to_date(from_utc_timestamp(f.scheduled_departure,'Africa/Cairo'))''').cache()
+            AND w.calendar_date=to_date(from_utc_timestamp(f.scheduled_departure,coalesce(a.timezone,'Africa/Cairo')))''').cache()
         dims['dim_date'] = fact.select('travel_date_key','travel_date').distinct().select(
             F.col('travel_date_key').alias('date_key'), F.col('travel_date').alias('calendar_date'),
             F.year('travel_date').alias('year'), F.month('travel_date').alias('month_number'),
@@ -226,6 +240,15 @@ def validate_star(tables):
              F.sum('cancelled_count').alias('cancelled'),F.sum('collected_amount_egp').alias('collected')).first()
     if (seed.n,float(seed.fare),seed.cancelled,float(seed.collected))!=(4,7600.0,1,4700.0):
         raise ValueError(f'Seed reconciliation failed: {seed}')
+    with (REFERENCE/'international_booking.csv').open(encoding='utf-8-sig',newline='') as stream:
+        expected=list(csv.DictReader(stream))
+    from decimal import Decimal
+    international=fact.filter("source_system='international_reference'").agg(F.count('*').alias('n'),
+        F.sum('fare_amount').alias('fare'),F.sum('cancelled_count').alias('cancelled'),F.sum('collected_amount_egp').alias('collected')).first()
+    if (international.n,international.fare,international.cancelled,international.collected)!=(len(expected),
+        sum(Decimal(r['fare_amount']) for r in expected),sum(r['booking_status']=='Cancelled' for r in expected),
+        sum(Decimal(r['fare_amount']) for r in expected if r['booking_status']=='Confirmed')):
+        raise ValueError('International seed reconciliation failed: '+str(international))
 
 
 if __name__ == '__main__':

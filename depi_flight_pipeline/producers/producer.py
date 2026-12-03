@@ -17,15 +17,26 @@ REFERENCE_DIR = Path(os.environ.get('FLIGHT_REFERENCE_DIR', '/opt/airflow/refere
 
 def reference_rows(name):
     with (REFERENCE_DIR / f'{name}.csv').open(encoding='utf-8-sig', newline='') as source:
-        return list(csv.DictReader(source))
+        result = list(csv.DictReader(source))
+    extra = {'flight': 'international_flight', 'passenger': 'international_passenger'}.get(name)
+    if extra and (REFERENCE_DIR / f'{extra}.csv').exists():
+        with (REFERENCE_DIR / f'{extra}.csv').open(encoding='utf-8-sig', newline='') as source:
+            result.extend(csv.DictReader(source))
+    return result
 
 
 def generate_flight_booking(booking_id, run_id):
     flight = random.choice(reference_rows('flight'))
     passenger = random.choice(reference_rows('passenger'))
     ticket = random.choice(reference_rows('ticket'))
+    airport = next(r for r in reference_rows('airport_reference') if r['airport_code']==flight['origin_airport_code'])
     departure = datetime.fromisoformat(flight['scheduled_departure_time']).replace(
-        tzinfo=ZoneInfo('Africa/Cairo')).astimezone(timezone.utc)
+        tzinfo=ZoneInfo(airport.get('timezone') or 'Africa/Cairo')).astimezone(timezone.utc)
+    fare = random.choice([1500.0, 1800.0, 2200.0, 3200.0])
+    if (REFERENCE_DIR / 'international_fares.csv').exists():
+        international = next((r for r in reference_rows('international_fares') if r['flight_id']==flight['flight_id']), None)
+        if international:
+            fare = float(international['business_egp'] if ticket['ticket_id']=='9002' else international['economy_egp'])
     return {
         "event_id": uuid.uuid4().hex, "run_id": run_id, "booking_id": booking_id,
         "passenger_id": int(passenger['passenger_id']),
@@ -38,7 +49,7 @@ def generate_flight_booking(booking_id, run_id):
         "flight_status": random.choice(["Booked", "Confirmed", "Pending", "Cancelled"]),
         "flight_id": int(flight['flight_id']), "ticket_id": int(ticket['ticket_id']),
         "payment_id": random.choice([1, 2, 3]),
-        "fare_amount": random.choice([1500.0, 1800.0, 2200.0, 3200.0]), "currency": "EGP",
+        "fare_amount": fare, "currency": "EGP",
         "booking_timestamp": datetime.now(timezone.utc).isoformat(),
         "contract_version": 2,
     }

@@ -1,0 +1,60 @@
+{
+  "last_good_batch": 24028,
+  "replay_start_offset": 47973,
+  "kafka_bounds": {
+    "begin": 24201,
+    "end": 48067
+  },
+  "expected_replayed_offsets": 94,
+  "quarantine_moves": [
+    [
+      "/checkpoints/flight_bookings_stream_v1/offsets/24029",
+      "/recovery/disk_full_20261202/offsets/24029"
+    ],
+    [
+      "/checkpoints/flight_bookings_stream_v1/offsets/24030",
+      "/recovery/disk_full_20261202/offsets/24030"
+    ],
+    [
+      "/checkpoints/flight_bookings_stream_v1/offsets/24031",
+      "/recovery/disk_full_20261202/offsets/24031"
+    ],
+    [
+      "/checkpoints/flight_bookings_stream_v1/commits/24029",
+      "/recovery/disk_full_20261202/commits/24029"
+    ],
+    [
+      "/checkpoints/flight_bookings_stream_v1/commits/24030",
+      "/recovery/disk_full_20261202/commits/24030"
+    ],
+    [
+      "/checkpoints/flight_bookings_stream_v1/commits/24031",
+      "/recovery/disk_full_20261202/commits/24031"
+    ],
+    [
+      "/data/flight_bookings_stream/events/_spark_metadata/24029.compact",
+      "/recovery/disk_full_20261202/metadata/24029.compact"
+    ],
+    [
+      "/data/flight_bookings_stream/events/_spark_metadata/24030",
+      "/recovery/disk_full_20261202/metadata/24030"
+    ],
+    [
+      "/data/flight_bookings_stream/events/_spark_metadata/24031",
+      "/recovery/disk_full_20261202/metadata/24031"
+    ],
+    [
+      "/data/flight_bookings_stream/events/part-00000-e63da142-3248-4588-b3d1-fc68515c4523-c000.snappy.parquet",
+      "/recovery/disk_full_20261202/events/damaged_batch_24031.parquet"
+    ],
+    [
+      "/data/flight_bookings/payment.csv",
+      "/recovery/disk_full_20261202/reference/payment.csv"
+    ]
+  ],
+  "status": "PASS",
+  "recovered_offsets": 94,
+  "minimum_offset": 47973,
+  "maximum_offset": 48066,
+  "verification": "Exact offset set read back from replayed Parquet"
+}

@@ -8,6 +8,12 @@ Includes the HTML booking/payment sandbox, Docker Compose, Kafka, Spark, HDFS,
 Hive, Airflow DAG, Talend job/import files, Power BI project, synthetic CSVs,
 tests, documentation and presentation files.
 
+The international extension supplies 104 synthetic routes across 20 countries,
+including Europe and the Americas. A persisted Spark/HDFS run reconciled
+5,000,000 bookings and 11,050,000 lifecycle events. Detailed generated data is
+kept locally; the repository includes the generator, validation evidence and
+the Power BI Gold model. See [international data and reproduction](depi_flight_pipeline/docs/global_bookings.md).
+
 This repository is publicly readable and downloadable. Public access does not
 grant permission to push changes. The running portal is local to the owner's
 computer; this GitHub link does not host the API, containers or live Power BI.

@@ -1,0 +1,27 @@
+airport_code,airport_name,city,country,latitude,longitude,timezone,region
+LHR,London Heathrow Airport,London,United Kingdom,51.470748,-0.459909,Europe/London,Europe
+CDG,Charles de Gaulle International Airport,"Paris (Roissy-en-France, Val-d'Oise)",France,49.00896,2.554117,Europe/Paris,Europe
+FRA,Frankfurt Main Airport,Frankfurt am Main,Germany,50.026706,8.55835,Europe/Berlin,Europe
+AMS,Amsterdam Airport Schiphol,Amsterdam,Netherlands,52.308601,4.76389,Europe/Amsterdam,Europe
+MAD,Adolfo Suárez Madrid–Barajas Airport,Madrid,Spain,40.493407,-3.572249,Europe/Madrid,Europe
+FCO,Rome–Fiumicino Leonardo da Vinci International Airport,Rome,Italy,41.804532,12.251998,Europe/Rome,Europe
+ZRH,Zürich Airport,Zurich,Switzerland,47.458056,8.548056,Europe/Zurich,Europe
+VIE,Vienna International Airport,Vienna,Austria,48.110298,16.5697,Europe/Vienna,Europe
+IST,İstanbul Airport,Istanbul,Turkey,41.274874,28.732136,Europe/Istanbul,Europe
+JFK,John F. Kennedy International Airport,New York,United States,40.639447,-73.779317,America/New_York,North America
+LAX,Los Angeles International Airport,Los Angeles,United States,33.942501,-118.407997,America/Los_Angeles,North America
+ORD,Chicago O'Hare International Airport,Chicago,United States,41.9786,-87.9048,America/Chicago,North America
+MIA,Miami International Airport,Miami,United States,25.796011,-80.289751,America/New_York,North America
+SFO,San Francisco International Airport,San Francisco,United States,37.619806,-122.374821,America/Los_Angeles,North America
+ATL,Hartsfield Jackson Atlanta International Airport,Atlanta,United States,33.6367,-84.428101,America/New_York,North America
+YYZ,Toronto Pearson International Airport,Toronto,Canada,43.675935,-79.629421,America/Toronto,North America
+YVR,Vancouver International Airport,Vancouver,Canada,49.193901,-123.183998,America/Vancouver,North America
+MEX,Mexico City Benito Juárez International Airport,Mexico City,Mexico,19.435822,-99.07033,America/Mexico_City,North America
+GRU,São Paulo/Guarulhos–Governor André Franco Montoro International Airport,São Paulo,Brazil,-23.431274,-46.469954,America/Sao_Paulo,South America
+EZE,Ezeiza International Airport - Ministro Pistarini,Buenos Aires (Ezeiza),Argentina,-34.8222,-58.5358,America/Argentina/Buenos_Aires,South America
+DXB,Dubai International Airport,Dubai,United Arab Emirates,25.24979,55.370992,Asia/Dubai,Asia
+DEL,Indira Gandhi International Airport,New Delhi,India,28.55563,77.09519,Asia/Kolkata,Asia
+HND,Tokyo Haneda International Airport,Tokyo,Japan,35.549678,139.786958,Asia/Tokyo,Asia
+SIN,Singapore Changi Airport,Singapore,Singapore,1.35019,103.994003,Asia/Singapore,Asia
+SYD,Sydney Kingsford Smith International Airport,Sydney (Mascot),Australia,-33.946098,151.177002,Australia/Sydney,Oceania
+JNB,O.R. Tambo International Airport,Johannesburg,South Africa,-26.140081,28.246801,Africa/Johannesburg,Africa

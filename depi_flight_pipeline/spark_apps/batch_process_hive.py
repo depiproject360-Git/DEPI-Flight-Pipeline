@@ -105,6 +105,9 @@ def main():
     spark.sql("CREATE DATABASE IF NOT EXISTS flight_data")
     spark.sql("USE flight_data")
 
+    TABLES['international_flight'] = TABLES['flight']
+    TABLES['international_passenger'] = TABLES['passenger']
+
     for table_name, schema in TABLES.items():
         csv_path = f"{HDFS_INPUT}/{table_name}.csv"
         dataframe = (

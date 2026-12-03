@@ -1,5 +1,26 @@
 # Flight project desktop launcher
 
+## Private cold snapshot
+
+`backup_flight_state.py` is the dated 3 December delivery backup. It requires
+Python 3.12 standard library, Docker CLI, the existing configured volumes and
+Windows PowerShell. Wait for analytics to finish, then run from the repository:
+
+```powershell
+.\.venv\Scripts\python.exe depi_flight_pipeline/scripts/backup_flight_state.py
+```
+
+It stops the stack, archives the PostgreSQL, HDFS NameNode/DataNode, Kafka and
+Hive metastore volumes, reads every tar payload, checks gzip CRC and records
+SHA-256 hashes. Local analytics exports, Talend standalone build and private
+settings are copied too. It resumes the saved stack in `finally`, including on
+failure. Target: ignored `.local-backups/flight_global_20261203/runtime`; an
+existing target is refused. This folder may contain secrets and stays local.
+Installed applications/images, the live Studio workspace and rebuildable Hive
+client JARs are outside this snapshot. Run root `scripts/backup_workspace.py`
+separately for the source ZIP and Git bundle. No restore or volume deletion is
+performed. A cold snapshot is not a tested disaster-recovery restore.
+
 Maintained for the DEPI flight team. `open_project.ps1` resumes the saved local
 installation and opens its tools with Windows PowerShell 5.1. It needs the
 existing Docker Desktop installation/images/volumes, Talend Studio with its

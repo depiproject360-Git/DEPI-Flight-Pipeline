@@ -47,14 +47,35 @@ def connect():
 
 def rows(name):
     with (REFERENCE / (name + '.csv')).open(encoding='utf-8-sig', newline='') as stream:
-        return list(csv.DictReader(stream))
+        result = list(csv.DictReader(stream))
+    extra = {'flight': 'international_flight', 'passenger': 'international_passenger'}.get(name)
+    if extra and (REFERENCE / (extra + '.csv')).is_file():
+        with (REFERENCE / (extra + '.csv')).open(encoding='utf-8-sig', newline='') as stream:
+            result.extend(csv.DictReader(stream))
+    return result
+
+
+def departure_zone(flight):
+    return reference('airport_reference', 'airport_code', flight['origin_airport_code']).get('timezone') or 'Africa/Cairo'
+
+
+def price_for(flight_id, ticket_id):
+    path = REFERENCE / 'international_fares.csv'
+    if path.is_file():
+        for fare in rows('international_fares'):
+            if fare['flight_id'] == str(flight_id):
+                return Decimal(fare['business_egp'] if int(ticket_id) == 9002 else fare['economy_egp'])
+    return Decimal('3200.00') if int(ticket_id) == 9002 else Decimal('1500.00')
 
 
 def catalog():
     result = {name: rows(name) for name in ('flight', 'passenger', 'ticket', 'payment', 'airport_reference')}
     for flight in result['flight']:
+        flight['departure_timezone'] = departure_zone(flight)
+        flight['economy_egp'] = str(price_for(flight['flight_id'], 9001))
+        flight['business_egp'] = str(price_for(flight['flight_id'], 9002))
         flight['scheduled_departure_utc'] = datetime.fromisoformat(flight['scheduled_departure_time']).replace(
-            tzinfo=ZoneInfo('Africa/Cairo')).astimezone(timezone.utc).isoformat()
+            tzinfo=ZoneInfo(flight['departure_timezone'])).astimezone(timezone.utc).isoformat()
     return result
 
 
@@ -101,7 +122,7 @@ def reference(name, key, value):
 def event_for(booking):
     f = reference('flight', 'flight_id', booking['flight_id'])
     p = reference('passenger', 'passenger_id', booking['passenger_id'])
-    departure = datetime.fromisoformat(f['scheduled_departure_time']).replace(tzinfo=ZoneInfo('Africa/Cairo'))
+    departure = datetime.fromisoformat(f['scheduled_departure_time']).replace(tzinfo=ZoneInfo(departure_zone(f)))
     return dict(event_id=uuid.uuid4().hex, run_id='booking_portal', booking_id=booking['booking_id'],
                 passenger_id=booking['passenger_id'], first_name=p['first_name'], last_name=p['last_name'],
                 gender=p['gender'], age=int(p['age']), flight_id=booking['flight_id'],
@@ -152,7 +173,7 @@ def create_booking(body, request_key, owner):
             AND (status='Confirmed' OR expires_at IS NULL OR expires_at>now())""", (fields['flight_id'],))
         if cur.fetchone()['n'] >= capacity:
             raise ValueError('الرحلة مكتملة في النظام التجريبي؛ اختار رحلة أخرى')
-        fare = Decimal('3200.00') if fields['ticket_id'] == 9002 else Decimal('1500.00')
+        fare = price_for(fields['flight_id'], fields['ticket_id'])
         cur.execute('''INSERT INTO bookings(request_key,request_hash,flight_id,passenger_id,ticket_id,payment_id,
             status,fare,owner_session,payment_method,payment_status,expires_at)
           VALUES (%s,%s,%s,%s,%s,%s,'Pending',%s,%s,%s,'Pending',now()+interval '15 minutes') RETURNING *''',

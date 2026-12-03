@@ -101,7 +101,21 @@ const english = {
   'صيغة الطلب غير صحيحة':'Invalid request format',
   'Economy':'Economy', 'Business':'Business', 'Flexible':'Flexible', 'Refundable':'Refundable', 'Standard':'Standard'
 };
+Object.assign(english, {
+  'اكتشف العالم من السماء':'Discover the world from above',
+  'أوروبا وأمريكا ووجهات حول العالم.':'Europe, the Americas and destinations worldwide.',
+  'تجربة حجز اصطناعية مرتبطة بمسار البيانات.':'Synthetic bookings connected to the data pipeline.',
+  '104 مسارات دولية · 20 دولة · الأسعار بالجنيه المصري':'104 international routes · 20 countries · EGP fares',
+  'رحلات حول العالم':'Flights around the world',
+  'رحلات اصطناعية للتجربة؛ ليست رحلات متاحة للبيع.':'Synthetic demonstration flights; not tickets for sale.',
+  'مطار المغادرة':'Departure airport', 'دولة الوصول':'Destination country',
+  'كل مطارات المغادرة':'All departure airports', 'كل الدول':'All countries',
+  'الرحلات والأسعار والركاب بيانات اصطناعية للمشروع. التسوية بالجنيه المصري، ولا يوجد بيع تذاكر أو دفع حقيقي.':'Flights, fares and passengers are synthetic. EGP settlement is simulated; no real tickets or payments.'
+});
 const arabicFormats = {
+  'All departure airports':'كل مطارات المغادرة',
+  'All countries':'كل الدول',
+  'Departure airport local time':'بتوقيت مطار المغادرة',
   'أحداث في الانتظار':'{count} أحداث محفوظة في انتظار الإرسال',
   'آخر نشر للتحليلات':'آخر نشر للتحليلات: {date}',
   'تم حفظ الحجز':'تم حفظ الحجز #{id}. تقدر تتابع حالته من حجوزاتي.',

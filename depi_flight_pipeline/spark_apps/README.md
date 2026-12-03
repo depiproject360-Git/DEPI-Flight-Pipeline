@@ -19,3 +19,7 @@ fields. `fact_booking.payment_state` is the transaction state; static
 transactions count as simulated collections; Pending/Failed/refund states do not.
 Existing reference seed totals remain unchanged. Run the existing analytics
 refresh and PostgreSQL publication validation as described in the component guide.
+
+## International workload
+
+`build_global_dataset.py` validates international Bronze/Silver/Gold and publishes bounded BI CSVs. Run `scripts/run_global_big_data.ps1`; see [contracts](../docs/global_bookings.md).

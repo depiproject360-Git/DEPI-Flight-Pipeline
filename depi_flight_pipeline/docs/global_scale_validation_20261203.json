@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "run_id": "global_5m_v2_20261202",
+  "rows": 5000000,
+  "partitions": 16,
+  "expected": {
+    "bookings": 5000000,
+    "cancelled": 400000,
+    "confirmed": 4100000,
+    "pending": 250000,
+    "failed": 150000,
+    "expired": 100000,
+    "bronze_events": 11050000,
+    "unique_events": 10800000
+  },
+  "actual": {
+    "bookings": 5000000,
+    "unique_bookings": 5000000,
+    "all_minor": 10598653609400,
+    "paid_minor": 8690617229200,
+    "refund_minor": 847791738850,
+    "routes": 104,
+    "origin_countries": 20
+  },
+  "states": {
+    "Pending": 250000,
+    "Expired": 100000,
+    "Failed": 150000,
+    "Confirmed": 4100000,
+    "Cancelled": 400000
+  },
+  "gold_groups": 3120,
+  "hdfs_path": "hdfs://namenode:9000/user/hive/warehouse/global_booking_runs/global_5m_v2_20261202",
+  "stored_bytes": 470931761,
+  "files": 201,
+  "elapsed_seconds": 1110.7,
+  "spark_master": "spark://spark-master:7077",
+  "spark_version": "3.5.1",
+  "scope": "Synthetic international distributed batch on a local Docker host; not genuine bookings or bank transactions."
+}

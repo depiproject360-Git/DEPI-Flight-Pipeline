@@ -174,3 +174,7 @@ docker compose exec -T booking-portal python /opt/portal/smoke_payments.py
 After mart refresh, use its printed IDs with `validate_analytics.py --confirmed
 <card_id> --cancelled <cash_id>`. This validates persisted fare and collected
 metrics independently; it does not verify a Power BI Desktop refresh or a bank.
+
+## International catalog
+
+The portal merges [synthetic global references](../docs/global_bookings.md): 108 route patterns, origin-local clocks, distance-band server-owned EGP fares and departure/country/destination filters.

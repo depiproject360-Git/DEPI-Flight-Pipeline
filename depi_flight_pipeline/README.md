@@ -258,3 +258,7 @@ The separate [payment Big Data benchmark](docs/payment_big_data.md) validated
 1,000,000 synthetic bookings and 2,250,000 lifecycle-event rows on Spark/HDFS;
 its bounded Gold CSV is ready for a separate Power BI import. This is a measured
 local distributed batch workload, not live bank processing or Kafka throughput.
+
+## International bookings
+
+See [global synthetic booking contracts](docs/global_bookings.md): 104 international route patterns, 20 countries, origin-local timezones, route-priced portal bookings, 1,000 Talend references and the separate five-million-booking HDFS workload.

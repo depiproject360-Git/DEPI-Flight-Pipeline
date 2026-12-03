@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "global_month",
+  "position": {
+    "x": 20,
+    "y": 265,
+    "width": 610,
+    "height": 240,
+    "z": 0,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "global_gold"
+                    }
+                  },
+                  "Property": "travel_month"
+                }
+              },
+              "queryRef": "global_gold.travel_month"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "global_gold"
+                    }
+                  },
+                  "Property": "Global Bookings"
+                }
+              },
+              "queryRef": "global_gold.Global Bookings"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bookings by travel month'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

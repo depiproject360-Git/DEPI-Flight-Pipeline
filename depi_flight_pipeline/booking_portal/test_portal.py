@@ -220,5 +220,15 @@ class PortalTests(unittest.TestCase):
         with self.assertRaises(ApiError) as error: limiter.check('test', limit=1)
         self.assertEqual(error.exception.status, 429)
 
+    def test_international_server_pricing_and_departure_timezone(self):
+        booking=self.book(flight_id=2001)
+        self.assertEqual(server.Decimal(booking['fare']),server.price_for(2001,9001))
+        flight=next(f for f in server.catalog()['flight'] if f['flight_id']=='2001')
+        self.assertEqual(flight['departure_timezone'],'Europe/London')
+        payment=self.payment(booking)
+        self.assertEqual(payment['amount_minor'],int(server.price_for(2001,9001)*100))
+        self.notify(self.event(payment))
+        self.assertEqual(self.query('SELECT status FROM bookings')[0][0],'Confirmed')
+
 
 if __name__ == '__main__': unittest.main(verbosity=2)

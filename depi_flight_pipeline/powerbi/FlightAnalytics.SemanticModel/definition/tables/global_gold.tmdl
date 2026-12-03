@@ -1,0 +1,101 @@
+table global_gold
+
+	measure 'Global Bookings' = SUM(global_gold[bookings])
+		formatString: #,0
+
+	measure 'Global Collected EGP' = SUM(global_gold[collected_egp])
+		formatString: #,0.00 "EGP"
+
+	measure 'Global Refunded EGP' = SUM(global_gold[refunded_egp])
+		formatString: #,0.00 "EGP"
+
+	measure 'Global Cancellation Rate' = DIVIDE(CALCULATE([Global Bookings],global_gold[booking_status]="Cancelled"),[Global Bookings])
+		formatString: 0.0%
+
+	measure 'Global Routes' = DISTINCTCOUNT(global_gold[flight_id])
+		formatString: #,0
+
+	column run_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: run_id
+
+	column travel_month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: travel_month
+
+	column origin_airport_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: origin_airport_code
+
+	column destination_airport_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: destination_airport_code
+
+	column origin_country
+		dataType: string
+		summarizeBy: none
+		sourceColumn: origin_country
+
+	column destination_country
+		dataType: string
+		summarizeBy: none
+		sourceColumn: destination_country
+
+	column origin_region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: origin_region
+
+	column destination_region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: destination_region
+
+	column booking_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: booking_status
+
+	column currency
+		dataType: string
+		summarizeBy: none
+		sourceColumn: currency
+
+	column flight_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: flight_id
+
+	column bookings
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: bookings
+
+	column total_fares
+		dataType: decimal
+		summarizeBy: none
+		sourceColumn: total_fares
+
+	column collected_egp
+		dataType: decimal
+		summarizeBy: none
+		sourceColumn: collected_egp
+
+	column refunded_egp
+		dataType: decimal
+		summarizeBy: none
+		sourceColumn: refunded_egp
+
+	partition global_gold = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(AnalyticsFolder & "global_powerbi/global_gold.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Typed = Table.TransformColumnTypes(Headers, {{"run_id", type text}, {"travel_month", type text}, {"origin_airport_code", type text}, {"destination_airport_code", type text}, {"origin_country", type text}, {"destination_country", type text}, {"origin_region", type text}, {"destination_region", type text}, {"booking_status", type text}, {"currency", type text}, {"flight_id", Int64.Type}, {"bookings", Int64.Type}, {"total_fares", Currency.Type}, {"collected_egp", Currency.Type}, {"refunded_egp", Currency.Type}}, "en-US")
+			in
+			    Typed

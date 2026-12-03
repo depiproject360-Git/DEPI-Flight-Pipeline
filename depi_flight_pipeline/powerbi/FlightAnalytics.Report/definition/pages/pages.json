@@ -3,7 +3,8 @@
   "pageOrder": [
     "overview",
     "weather_quality",
-    "big_data_scale"
+    "big_data_scale",
+    "global_bookings"
   ],
   "activePageName": "overview"
 }
