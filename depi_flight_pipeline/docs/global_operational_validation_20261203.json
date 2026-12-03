@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "dag_run_id": "scheduled__2026-12-02T00:00:00+00:00",
+  "snapshot_id": "20261203T120622856568Z",
+  "international_reference": {
+    "bookings": 1000,
+    "fare_egp": "27362700.00",
+    "cancelled": 80,
+    "collected_egp": "22102100.00",
+    "postgres_readback": "1000|27362700.00|80|22102100.00"
+  },
+  "summary": {
+    "bookings": 49067,
+    "cancelled": 12085,
+    "collected_egp": 31009100.0,
+    "weather_matched": 47129,
+    "details_complete": 48274
+  },
+  "tables": {
+    "dim_airport": 32,
+    "dim_passenger": 1797,
+    "dim_ticket": 5,
+    "dim_payment": 4,
+    "dim_flight": 901,
+    "dim_weather": 17,
+    "dim_date": 5,
+    "fact_booking": 49067
+  },
+  "scope": "Full Airflow DAG, Talend reference ETL, Spark star and PostgreSQL readback; Desktop Refresh is separate"
+}

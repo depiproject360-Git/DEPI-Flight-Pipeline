@@ -113,6 +113,14 @@ and were valid. HDFS fsck reported HEALTHY for the active stream, checkpoint and
 reference input paths. Quarantined forensic and failed-run artifacts remain
 outside the production input paths.
 
+The full operational DAG subsequently passed on 3 December, including the
+Studio-exported Talend job, Spark star validation and PostgreSQL publication.
+Snapshot `20261203T120622856568Z` contains 49,067 operational bookings. Its 1,000
+international reference bookings reconcile independently to 27,362,700 EGP total
+fares, 80 cancellations and 22,102,100 EGP simulated collections in PostgreSQL.
+See [operational readback](global_operational_validation_20261203.json).
+These operational totals and the five-million scale dataset are separate.
+
 This is synthetic distributed processing on one Docker host, not evidence of
 live airline/bank integration, production HA, Kafka/API throughput, multi-machine
 speedup or terabyte capacity.

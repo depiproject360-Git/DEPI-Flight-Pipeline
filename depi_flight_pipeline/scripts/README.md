@@ -21,6 +21,25 @@ client JARs are outside this snapshot. Run root `scripts/backup_workspace.py`
 separately for the source ZIP and Git bundle. No restore or volume deletion is
 performed. A cold snapshot is not a tested disaster-recovery restore.
 
+### Incident replay verification
+
+`validate_stream_recovery.py` is a one-off Spark check for the 2 December disk
+incident. It requires the saved `outputs/analytics/stream_recovery_20261202.json`
+audit (Kafka bounds and replay start), `recovery_paths_20261203.json` (a JSON list
+of replayed HDFS Parquet paths), and those persisted files with `kafka_partition`,
+`kafka_offset` and `is_valid` columns. It does not move files or modify Kafka.
+From `airflow/`, using the existing Spark-enabled scheduler image:
+
+```powershell
+docker compose exec -T airflow-scheduler spark-submit --master spark://spark-master:7077 --conf spark.driver.host=airflow-scheduler --conf spark.driver.bindAddress=0.0.0.0 --conf spark.cores.max=1 --conf spark.executor.memory=512m /opt/airflow/scripts/validate_stream_recovery.py
+```
+
+The check reads only the named replay files, requires the exact retained offset
+set without duplicates and valid events, then writes PASS into the local audit.
+The actual 94-offset readback is recorded in
+[delivery evidence](../docs/global_stream_recovery_20261203.json). These private
+runtime inputs are not supplied in a fresh source clone.
+
 Maintained for the DEPI flight team. `open_project.ps1` resumes the saved local
 installation and opens its tools with Windows PowerShell 5.1. It needs the
 existing Docker Desktop installation/images/volumes, Talend Studio with its
