@@ -11,7 +11,8 @@ This dataset is separate from operational portal totals and the older scale page
 See [generation and evidence](../docs/global_bookings.md).
 
 Reopen `FlightAnalytics.pbip` after the definition update, then Refresh and Save.
-The new page's JSON and source CSV were validated; its current Desktop rendering
+The ten new page definitions passed their official Microsoft JSON schemas and
+the source CSV reconciled to the scale evidence; its current Desktop rendering
 has not yet been verified. Previous Desktop checks below apply to earlier pages.
 
 ## Big Data scale page (29 November 2026)

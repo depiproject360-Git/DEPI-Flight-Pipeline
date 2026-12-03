@@ -56,6 +56,9 @@ def main():
     spark.sparkContext.setLogLevel('WARN')
     spark.conf.set('spark.sql.session.timeZone', 'UTC')
     spark.conf.set('spark.sql.shuffle.partitions', '2')
+    # Streaming commits many tiny Parquet files. Group more of them per scan
+    # task; the separate distributed global generator keeps its own settings.
+    spark.conf.set('spark.sql.files.maxPartitionBytes', str(512 * 1024 * 1024))
     EXPORT.mkdir(parents=True, exist_ok=True)
     try:
         inputs = {

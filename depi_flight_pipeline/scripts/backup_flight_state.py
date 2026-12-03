@@ -66,9 +66,9 @@ def main():
                             pass
             print('Verified', path.name, path.stat().st_size, flush=True)
         local = DEST / 'local_files'
-        for relative in ['outputs/analytics', 'outputs/talend_build',
+        for relative in ['outputs/analytics', 'outputs/talend_build', 'outputs/weather_input',
                          'outputs/local_desktop_paths.json', 'outputs/public_github_sync.json',
-                         'airflow/.env']:
+                         'airflow/.env', 'booking_portal/.env']:
             source = FLIGHT / relative
             if not source.exists():
                 continue
@@ -88,9 +88,11 @@ def main():
                     'bytes': path.stat().st_size, 'sha256': checksum.hexdigest()}
         manifest['status'] = 'PASS'
     finally:
-        (DEST / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
-        run('powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass',
-            '-File', str(FLIGHT / 'scripts/resume_flight_project.ps1'))
+        try:
+            (DEST / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+        finally:
+            run('powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass',
+                '-File', str(FLIGHT / 'scripts/resume_flight_project.ps1'))
     print('PASS: cold backup verified:', DEST, flush=True)
 
 
