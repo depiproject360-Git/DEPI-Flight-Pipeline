@@ -17,6 +17,7 @@ from booking_events import TABLE_NAME
 
 REFERENCE = Path('/opt/airflow/reference')
 EXPORT = Path('/opt/airflow/exports')
+EVENT_STATE_ROOT = 'hdfs://namenode:9000/data/flight_bookings_stream/analytics_state'
 
 
 def local_csv(spark, path, schema):
@@ -52,6 +53,36 @@ def export_frame(name, frame):
                 columns=[dict(name=f.name, spark_type=f.dataType.simpleString()) for f in frame.schema])
 
 
+def read_event_batch(spark, incoming, state, mode):
+    """Merge only new Kafka coordinates into the last committed latest state."""
+    if mode == 'incremental':
+        known = F.lit(False)
+        newer = F.lit(False)
+        for mark in state['offsets']:
+            partition = ((F.col('kafka_topic') == mark['topic']) &
+                         (F.col('kafka_partition') == mark['partition']))
+            known = known | partition
+            newer = newer | (partition & (F.col('kafka_offset') > mark['offset']))
+        incoming = incoming.filter((~known) | newer)
+    incoming = incoming.cache()
+    incoming_count = incoming.count()
+    offsets = {(m['topic'], m['partition']): m for m in
+               (state['offsets'] if mode == 'incremental' else [])}
+    for row in incoming.groupBy('kafka_topic', 'kafka_partition').agg(F.max('kafka_offset').alias('offset')).collect():
+        if row.kafka_topic is None or row.kafka_partition is None or row.offset is None:
+            raise ValueError('Missing Kafka source coordinates')
+        offsets[(row.kafka_topic, row.kafka_partition)] = dict(
+            topic=row.kafka_topic, partition=row.kafka_partition, offset=row.offset)
+    events = incoming.filter('is_valid')
+    if mode == 'incremental':
+        events = spark.read.parquet(state['event_state_path']).unionByName(events)
+    latest_window = Window.partitionBy('booking_id').orderBy(
+        F.col('kafka_timestamp').desc(), F.col('kafka_partition').desc(),
+        F.col('kafka_offset').desc(), F.col('event_id').desc())
+    events = events.withColumn('_latest', F.row_number().over(latest_window)).filter('_latest=1').drop('_latest').cache()
+    return events, list(offsets.values()), incoming_count
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--mode', choices=['full', 'incremental'], default='full')
@@ -69,6 +100,12 @@ def main():
     spark.conf.set('spark.sql.files.maxPartitionBytes', str(512 * 1024 * 1024))
     EXPORT.mkdir(parents=True, exist_ok=True)
     try:
+        # The streaming init service grants Airflow ownership of this parent.
+        # Check/create the state root before scanning historical event files.
+        state_root = spark._jvm.org.apache.hadoop.fs.Path(EVENT_STATE_ROOT)
+        state_fs = state_root.getFileSystem(spark._jsc.hadoopConfiguration())
+        state_fs.mkdirs(state_root)
+        state_fs.access(state_root, spark._jvm.org.apache.hadoop.fs.permission.FsAction.WRITE)
         inputs = {
             'booking_ref': ('booking.csv', 'booking_id long, passenger_id int, flight_id int, ticket_id int, payment_id int, booking_timestamp timestamp, booking_status string, fare_amount decimal(12,2), currency string'),
             'passenger_ref': ('passenger.csv', 'passenger_id int, first_name string, last_name string, gender string, age int, nationality string, loyalty_status string, has_complaints boolean'),
@@ -90,34 +127,9 @@ def main():
         weather_schema = T._parse_datatype_string('airport_code string, calendar_date date, temperature_c double, precipitation_mm double, wind_speed_kph double, weather_code int, weather_source string, fetched_at timestamp')
         local_csv(spark, EXPORT / 'weather_external.csv', weather_schema).createOrReplaceTempView('weather_source')
         spark.catalog.refreshTable(TABLE_NAME)
-        incoming = spark.table(TABLE_NAME)
-        if args.mode == 'incremental':
-            known = F.lit(False)
-            newer = F.lit(False)
-            for mark in state['offsets']:
-                partition = ((F.col('kafka_topic') == mark['topic']) &
-                             (F.col('kafka_partition') == mark['partition']))
-                known = known | partition
-                newer = newer | (partition & (F.col('kafka_offset') > mark['offset']))
-            incoming = incoming.filter((~known) | newer)
-        incoming = incoming.cache()
-        incoming_count = incoming.count()
-        offsets = {(m['topic'], m['partition']): m for m in
-                   (state['offsets'] if args.mode == 'incremental' else [])}
-        for row in incoming.groupBy('kafka_topic', 'kafka_partition').agg(F.max('kafka_offset').alias('offset')).collect():
-            if row.kafka_topic is None or row.kafka_partition is None or row.offset is None:
-                raise ValueError('Missing Kafka source coordinates')
-            offsets[(row.kafka_topic, row.kafka_partition)] = dict(
-                topic=row.kafka_topic, partition=row.kafka_partition, offset=row.offset)
-        events = incoming.filter('is_valid')
-        if args.mode == 'incremental':
-            events = spark.read.parquet(state['event_state_path']).unionByName(events)
-        latest_window = Window.partitionBy('booking_id').orderBy(
-            F.col('kafka_timestamp').desc(), F.col('kafka_partition').desc(),
-            F.col('kafka_offset').desc(), F.col('event_id').desc())
-        events = events.withColumn('_latest', F.row_number().over(latest_window)).filter('_latest=1').drop('_latest').cache()
+        events, offsets, incoming_count = read_event_batch(spark, spark.table(TABLE_NAME), state, args.mode)
         event_count = events.count()
-        event_state_path = 'hdfs://namenode:9000/data/flight_analytics_event_state/' + snapshot_id
+        event_state_path = EVENT_STATE_ROOT + '/' + snapshot_id
         events.write.mode('errorifexists').parquet(event_state_path)
         events.createOrReplaceTempView('events')
         staged = spark.sql('''
@@ -241,7 +253,7 @@ def main():
         validate_star(dims)
         manifest = dict(snapshot_id=snapshot_id, mode=args.mode,
                         parent_snapshot_id=state.get('snapshot_id'),
-                        offsets=list(offsets.values()), event_state_path=event_state_path,
+                        offsets=offsets, event_state_path=event_state_path,
                         incoming_events=incoming_count,
                         source_valid_events=event_count, grain='One latest row per source_system and booking_id',
                         weather_attribution='Open-Meteo ERA5 / Copernicus; daily reanalysis, not airport observations', tables={})

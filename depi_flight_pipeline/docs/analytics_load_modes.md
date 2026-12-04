@@ -55,7 +55,8 @@ Schema or transformation-contract changes require full.
 2. Spark freezes its bounded event input, records observed topic/partition high
    offsets (including invalid landing events), merges valid latest events, and
    writes a new immutable HDFS state under
-   `/data/flight_analytics_event_state/<snapshot_id>`.
+   `/data/flight_bookings_stream/analytics_state/<snapshot_id>` (a sibling of the
+   raw `events/` directory, under the Airflow-owned streaming project directory).
 3. Spark validates the star and exports checksummed CSVs plus a manifest. The
    manifest records mode, parent snapshot, offsets, new input event count and
    the candidate HDFS event state. This does **not** advance committed progress.
