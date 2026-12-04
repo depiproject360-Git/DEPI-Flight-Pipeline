@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "checked_utc": "2026-12-04T14:31:36.7313092Z",
+  "checked_utc": "2026-12-04T14:42:43.5917359Z",
   "snapshot_id": "20261204T115910350177Z",
   "binding": "Loaded AnalyticsFolder matches project outputs/analytics",
   "expected": {
@@ -39,5 +39,6 @@
     "monthly_and_destination_charts_rendered": true,
     "gold_trace_rendered": true
   },
-  "desktop_save_performed": false
+  "desktop_save_performed": true,
+  "desktop_save_confirmation": "Power BI Desktop displayed Last saved: Today at 4:41 PM on 2026-12-04 (Africa/Cairo); post-save live-model validation passed."
 }

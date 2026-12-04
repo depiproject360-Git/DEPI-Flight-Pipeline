@@ -18,7 +18,8 @@ results matched the current exports: 50,865 operational bookings and the separat
 8.0% cancellations, collections/refunds, monthly and destination charts and trace
 rows. See [live-model evidence](../docs/powerbi_refresh_validation_20261204.json)
 and the [repeatable read-only check](../scripts/README.md#verify-the-latest-power-bi-import).
-This verification does not save the Desktop session.
+The verifier is read-only. The refreshed Desktop project was subsequently saved
+on 4 December after user approval; the application confirmed its saved state.
 
 ## Big Data scale page (29 November 2026)
 
