@@ -142,6 +142,20 @@ class PublicationTests(unittest.TestCase):
         self.publish(self.snapshot('s2', 'full', 's1'))
         self.assertEqual(self.checkpoint()['snapshot_id'], 's2')
 
+    def test_hard_delete_requires_full_and_preserves_checkpoint(self):
+        extra = copy.deepcopy(self.rows['fact_booking'][0])
+        extra['booking_key'] = 'kafka:2'
+        self.rows['fact_booking'].append(extra)
+        self.publish(self.snapshot('s1'))
+        self.rows['fact_booking'].pop()
+        with self.assertRaisesRegex(ValueError, 'removed bookings'):
+            self.publish(self.snapshot('s2', 'incremental', 's1'))
+        self.assertEqual(self.checkpoint()['snapshot_id'], 's1')
+        self.publish(self.snapshot('s2', 'full', 's1'))
+        with self.conn, self.conn.cursor() as cur:
+            cur.execute('SELECT count(*) FROM analytics.fact_booking')
+            self.assertEqual(cur.fetchone()[0], 1)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

@@ -51,6 +51,7 @@ with DAG(
         application="/opt/airflow/spark_apps/register_booking_events.py",
         conn_id="spark_default",
         name="depi-register-booking-events",
+        application_args=['--mode', '{{ params.load_mode }}'],
         deploy_mode="client",
         conf=dict(load_flight_tables.conf),
     )
