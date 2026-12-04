@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta
 
 from airflow import DAG
+from airflow.models.param import Param
 from airflow.providers.apache.spark.operators.spark_submit import SparkSubmitOperator
 from airflow.operators.bash import BashOperator
 
@@ -21,6 +22,7 @@ with DAG(
     schedule="@daily",
     catchup=False,
     max_active_runs=1,
+    params={'load_mode': Param('full', enum=['full', 'incremental'])},
     tags=["depi", "flights", "batch"],
 ) as dag:
     load_flight_tables = SparkSubmitOperator(
@@ -67,9 +69,14 @@ with DAG(
         application='/opt/airflow/spark_apps/build_booking_mart.py',
         conn_id='spark_default', name='depi-booking-star-schema',
         deploy_mode='client', conf=dict(load_flight_tables.conf),
+        application_args=['--mode', '{{ params.load_mode }}'],
+    )
+    read_committed_checkpoint = BashOperator(
+        task_id='read_committed_checkpoint',
+        bash_command='python /opt/airflow/scripts/load_analytics_postgres.py --export-state',
     )
     publish_analytics = BashOperator(
         task_id='publish_analytics',
         bash_command='python /opt/airflow/scripts/load_analytics_postgres.py',
     )
-    load_flight_tables >> register_streamed_bookings >> fetch_airport_weather >> prepare_booking_reference >> build_booking_mart >> publish_analytics
+    load_flight_tables >> register_streamed_bookings >> fetch_airport_weather >> prepare_booking_reference >> read_committed_checkpoint >> build_booking_mart >> publish_analytics

@@ -1,5 +1,10 @@
 # Flight analytics verification
 
+Full/incremental publication tests and their isolated PostgreSQL prerequisites
+are documented in [analytics load modes](../docs/analytics_load_modes.md#validation).
+`test_analytics_loading.py` skips explicitly without psycopg2 and
+`TEST_POSTGRES_DSN`; skips are not evidence of database validation.
+
 The scale contract boundary checks are included in unittest discovery.
 The actual distributed storage/reconciliation test is run separately with
 `scripts/run_big_data.ps1`; see [v03 scale instructions](../docs/big_data_v03.md).

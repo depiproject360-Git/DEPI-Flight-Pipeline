@@ -6,6 +6,11 @@ weather, an analytical star, PostgreSQL publication and a Power BI project.
 
 ## Execution and current verification
 
+The current DAG also reads the last committed checkpoint before building the
+mart. Explicit full/incremental modes, transactional upserts and recovery are
+documented in [analytics load modes](analytics_load_modes.md). The dated results
+below describe the original full-refresh implementation.
+
 ```text
 load_flight_tables -> register_streamed_bookings -> fetch_airport_weather
   -> prepare_booking_reference -> build_booking_mart -> publish_analytics

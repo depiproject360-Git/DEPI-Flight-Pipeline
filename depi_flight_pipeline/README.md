@@ -23,6 +23,10 @@ Big Data scale page through a bounded CSV serving snapshot.
 
 ## Team onboarding and development
 
+Analytics supports explicit `full` and `incremental` refresh modes without dbt.
+See [load modes and checkpoint recovery](docs/analytics_load_modes.md) for commands,
+source boundaries, transactional upserts and validation.
+
 For the defense, use the [updated v0.2 project explanation and six member briefs](presentations/README.md), with the [current readiness review](docs/defense_readiness_20261126.md). Earlier dated manuals describe their historical scope.
 
 For the defense, use the [updated v0.2 project explanation and six member briefs](presentations/README.md), with the [current readiness review](docs/defense_readiness_20261126.md). Earlier dated manuals describe their historical scope.

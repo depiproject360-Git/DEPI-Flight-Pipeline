@@ -5,6 +5,7 @@ New synthetic events use reference IDs; legacy events keep explicit unknowns.
 Daily external weather is provenance-labelled and never substituted by samples.
 """
 import csv
+import argparse
 import hashlib
 import json
 import os
@@ -52,6 +53,13 @@ def export_frame(name, frame):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--mode', choices=['full', 'incremental'], default='full')
+    args = parser.parse_args()
+    snapshot_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    state = json.loads((EXPORT/'committed_state.json').read_text(encoding='utf-8'))
+    if args.mode == 'incremental' and not state:
+        raise ValueError('No successful checkpoint. Run full first.')
     spark = SparkSession.builder.appName('Flight Booking Star Schema').enableHiveSupport().getOrCreate()
     spark.sparkContext.setLogLevel('WARN')
     spark.conf.set('spark.sql.session.timeZone', 'UTC')
@@ -82,8 +90,35 @@ def main():
         weather_schema = T._parse_datatype_string('airport_code string, calendar_date date, temperature_c double, precipitation_mm double, wind_speed_kph double, weather_code int, weather_source string, fetched_at timestamp')
         local_csv(spark, EXPORT / 'weather_external.csv', weather_schema).createOrReplaceTempView('weather_source')
         spark.catalog.refreshTable(TABLE_NAME)
-        events = spark.table(TABLE_NAME).filter('is_valid').cache()
-        event_count = events.count()  # Freeze the input files for this bounded mart refresh.
+        incoming = spark.table(TABLE_NAME)
+        if args.mode == 'incremental':
+            known = F.lit(False)
+            newer = F.lit(False)
+            for mark in state['offsets']:
+                partition = ((F.col('kafka_topic') == mark['topic']) &
+                             (F.col('kafka_partition') == mark['partition']))
+                known = known | partition
+                newer = newer | (partition & (F.col('kafka_offset') > mark['offset']))
+            incoming = incoming.filter((~known) | newer)
+        incoming = incoming.cache()
+        incoming_count = incoming.count()
+        offsets = {(m['topic'], m['partition']): m for m in
+                   (state['offsets'] if args.mode == 'incremental' else [])}
+        for row in incoming.groupBy('kafka_topic', 'kafka_partition').agg(F.max('kafka_offset').alias('offset')).collect():
+            if row.kafka_topic is None or row.kafka_partition is None or row.offset is None:
+                raise ValueError('Missing Kafka source coordinates')
+            offsets[(row.kafka_topic, row.kafka_partition)] = dict(
+                topic=row.kafka_topic, partition=row.kafka_partition, offset=row.offset)
+        events = incoming.filter('is_valid')
+        if args.mode == 'incremental':
+            events = spark.read.parquet(state['event_state_path']).unionByName(events)
+        latest_window = Window.partitionBy('booking_id').orderBy(
+            F.col('kafka_timestamp').desc(), F.col('kafka_partition').desc(),
+            F.col('kafka_offset').desc(), F.col('event_id').desc())
+        events = events.withColumn('_latest', F.row_number().over(latest_window)).filter('_latest=1').drop('_latest').cache()
+        event_count = events.count()
+        event_state_path = 'hdfs://namenode:9000/data/flight_analytics_event_state/' + snapshot_id
+        events.write.mode('errorifexists').parquet(event_state_path)
         events.createOrReplaceTempView('events')
         staged = spark.sql('''
             SELECT *,
@@ -204,7 +239,10 @@ def main():
             F.date_format('travel_date','MMMM').alias('month_name'), F.dayofmonth('travel_date').alias('day_of_month'))
         dims['fact_booking'] = fact
         validate_star(dims)
-        manifest = dict(snapshot_id=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'),
+        manifest = dict(snapshot_id=snapshot_id, mode=args.mode,
+                        parent_snapshot_id=state.get('snapshot_id'),
+                        offsets=list(offsets.values()), event_state_path=event_state_path,
+                        incoming_events=incoming_count,
                         source_valid_events=event_count, grain='One latest row per source_system and booking_id',
                         weather_attribution='Open-Meteo ERA5 / Copernicus; daily reanalysis, not airport observations', tables={})
         spark.sql('CREATE DATABASE IF NOT EXISTS flight_analytics')

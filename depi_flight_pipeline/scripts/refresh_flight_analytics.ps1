@@ -1,4 +1,7 @@
-param([int]$TimeoutSeconds = 3600)
+param(
+    [int]$TimeoutSeconds = 3600,
+    [ValidateSet('full','incremental')][string]$Mode = 'full'
+)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $dockerCommand = Get-Command docker -ErrorAction SilentlyContinue
@@ -13,7 +16,12 @@ $runId = 'analytics_' + [guid]::NewGuid().ToString('N')
 Push-Location (Join-Path $projectRoot 'airflow')
 try {
     Invoke-FlightDocker -DockerArgs @('compose','exec','-T','airflow-scheduler','airflow','dags','unpause','hdfs_to_hive_batch_pipeline')
-    Invoke-FlightDocker -DockerArgs @('compose','exec','-T','airflow-scheduler','airflow','dags','trigger','hdfs_to_hive_batch_pipeline','--run-id',$runId)
+    $runConfig = '{"load_mode":"' + $Mode + '"}'
+    # Windows PowerShell 5.1 strips unescaped JSON quotes in native arguments.
+    if ($PSVersionTable.PSVersion.Major -le 5 -or $PSNativeCommandArgumentPassing -eq 'Legacy') {
+        $runConfig = $runConfig.Replace('"', '\"')
+    }
+    Invoke-FlightDocker -DockerArgs @('compose','exec','-T','airflow-scheduler','airflow','dags','trigger','hdfs_to_hive_batch_pipeline','--run-id',$runId,'--conf',$runConfig)
     $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
     while ((Get-Date) -lt $deadline) {
         $query = "SELECT state FROM dag_run WHERE dag_id='hdfs_to_hive_batch_pipeline' AND run_id='$runId';"
@@ -22,7 +30,7 @@ try {
         if ($state -eq 'success') {
             $manifest = Get-Content -Raw (Join-Path $projectRoot 'outputs/analytics/manifest.json') | ConvertFrom-Json
             $manifest.summary | Format-List
-            Write-Host "PASS: analytics refreshed. run_id=$runId snapshot=$($manifest.snapshot_id)"
+            Write-Host "PASS: analytics refreshed. mode=$($manifest.mode) run_id=$runId snapshot=$($manifest.snapshot_id) incoming_events=$($manifest.incoming_events)"
             Write-Host 'Open powerbi/FlightAnalytics.pbip and click Refresh. Do not refresh while another mart build is writing the CSV snapshot.'
             return
         }

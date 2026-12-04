@@ -1,5 +1,10 @@
 # Flight project desktop launcher
 
+`refresh_flight_analytics.ps1 -Mode full` rebuilds the analytics baseline;
+`-Mode incremental` consumes new landed events and upserts analytics against
+the last successful checkpoint. See [load modes](../docs/analytics_load_modes.md)
+for dependencies, input contracts, commands, validation and recovery limits.
+
 ## Private cold snapshot
 
 `backup_flight_state.py` is the dated 3 December delivery backup. It requires
