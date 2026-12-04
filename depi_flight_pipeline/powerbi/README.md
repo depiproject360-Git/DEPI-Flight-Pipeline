@@ -11,9 +11,14 @@ This dataset is separate from operational portal totals and the older scale page
 See [generation and evidence](../docs/global_bookings.md).
 
 Reopen `FlightAnalytics.pbip` after the definition update, then Refresh and Save.
-The ten new page definitions passed their official Microsoft JSON schemas and
-the source CSV reconciled to the scale evidence; its current Desktop rendering
-has not yet been verified. Previous Desktop checks below apply to earlier pages.
+The ten new page definitions passed their official Microsoft JSON schemas.
+On 4 December, the open Desktop model's AnalyticsFolder binding and twelve DAX
+results matched the current exports: 50,865 operational bookings and the separate
+5,000,000-booking global run. The Global Bookings page rendered 5M bookings,
+8.0% cancellations, collections/refunds, monthly and destination charts and trace
+rows. See [live-model evidence](../docs/powerbi_refresh_validation_20261204.json)
+and the [repeatable read-only check](../scripts/README.md#verify-the-latest-power-bi-import).
+This verification does not save the Desktop session.
 
 ## Big Data scale page (29 November 2026)
 
@@ -48,8 +53,8 @@ opening `FlightAnalytics.pbip` in Power BI Desktop. This component is independen
 of the sales Power BI example at the repository root.
 
 The PBIP project contains a Desktop-saved TMDL semantic model and a PBIR
-report definition, with three pages, nine business tables, eight operational
-relationships (destination airport inactive) and fourteen DAX measures. Data is imported from the actual Spark
+report definition, with four pages, ten business tables, eight operational
+relationships (destination airport inactive) and operational/weighted scale measures. Data is imported from the actual Spark
 mart CSV outputs. `AnalyticsFolder` is the model's Power Query path parameter.
 No cloud account or gateway is required for local file refresh.
 

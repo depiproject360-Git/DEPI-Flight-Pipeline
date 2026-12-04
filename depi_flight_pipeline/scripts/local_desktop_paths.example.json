@@ -1,5 +1,8 @@
 {
   "studio_exe": "C:/Talend/Studio/TOS_ESB-win-x86_64.exe",
   "jdk_home": "C:/Program Files/Eclipse Adoptium/jdk-11",
-  "studio_workspace": "D:/Talend/workspace"
+  "studio_workspace": "D:/Talend/workspace",
+  "docker_desktop_exe": "C:/Program Files/Docker/Docker/Docker Desktop.exe",
+  "powerbi_exe": "C:/Program Files/Microsoft Power BI Desktop/bin/PBIDesktop.exe",
+  "vscode_exe": "C:/Program Files/Microsoft VS Code/Code.exe"
 }

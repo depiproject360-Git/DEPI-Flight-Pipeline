@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-12-04T14:31:36.7313092Z",
+  "snapshot_id": "20261204T115910350177Z",
+  "binding": "Loaded AnalyticsFolder matches project outputs/analytics",
+  "expected": {
+    "Bookings": 50865,
+    "Cancelled": 12542,
+    "Collected": 35167100.0,
+    "InternationalBookings": 1000,
+    "GlobalBookings": 5000000,
+    "GlobalGroups": 3120,
+    "GlobalCollected": 86906172292,
+    "GlobalRefunded": 8477917388.5,
+    "GlobalCancelled": 400000,
+    "GlobalRoutes": 104,
+    "GlobalCountries": 20,
+    "GlobalRun": "global_5m_v2_20261202"
+  },
+  "actual": {
+    "Bookings": 50865,
+    "Cancelled": 12542,
+    "Collected": 35167100,
+    "InternationalBookings": 1000,
+    "GlobalBookings": 5000000,
+    "GlobalGroups": 3120,
+    "GlobalCollected": 86906172292,
+    "GlobalRefunded": 8477917388.5,
+    "GlobalCancelled": 400000,
+    "GlobalRoutes": 104,
+    "GlobalCountries": 20,
+    "GlobalRun": "global_5m_v2_20261202"
+  },
+  "scope": "Read-only queries against the active Power BI Desktop engine plus operational CSV checksums and global CSV reconciliation.",
+  "desktop_visual_review": {
+    "page": "Global Bookings - Synthetic",
+    "bookings": 5000000,
+    "cancellation_rate": 0.08,
+    "monthly_and_destination_charts_rendered": true,
+    "gold_trace_rendered": true
+  },
+  "desktop_save_performed": false
+}

@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('All','VSCode','PowerBI','Talend')][string]$Tool = 'All',
+    [ValidateSet('All','Docker','VSCode','PowerBI','Talend')][string]$Tool = 'All',
     [switch]$CheckOnly
 )
 $ErrorActionPreference = 'Stop'
@@ -9,15 +9,41 @@ $repositoryRoot = Split-Path -Parent $projectRoot
 $configPath = Join-Path $projectRoot 'outputs/local_desktop_paths.json'
 $config = if (Test-Path -LiteralPath $configPath) { Get-Content -LiteralPath $configPath -Raw | ConvertFrom-Json } else { $null }
 $processes = @(Get-CimInstance Win32_Process)
+function Get-DesktopExecutable {
+    param([string]$Setting, [string[]]$Candidates)
+    $configured = if ($config -and $config.PSObject.Properties[$Setting]) { $config.$Setting } else { $null }
+    if ($configured) {
+        if (-not (Test-Path -LiteralPath $configured -PathType Leaf)) { throw "Configured $Setting is missing: $configured" }
+        return $configured
+    }
+    foreach ($candidate in $Candidates) {
+        if ($candidate -and (Test-Path -LiteralPath $candidate -PathType Leaf)) { return $candidate }
+    }
+    throw "Desktop executable not found. Set $Setting in outputs/local_desktop_paths.json."
+}
+if ($Tool -in @('All','Docker')) {
+    $desktop = Get-DesktopExecutable 'docker_desktop_exe' @(
+        (Join-Path $env:LOCALAPPDATA 'Programs/DockerDesktop/Docker Desktop.exe'),
+        (Join-Path $env:ProgramFiles 'Docker/Docker/Docker Desktop.exe'))
+    if (-not $CheckOnly) { Start-Process -FilePath $desktop -WindowStyle Normal }
+    Write-Host "Docker Desktop: $desktop"
+}
 if ($Tool -in @('All','VSCode')) {
-    $code = Get-Command code -ErrorAction Stop
+    $codeCommand = Get-Command code -ErrorAction SilentlyContinue
+    $code = Get-DesktopExecutable 'vscode_exe' @(
+        $(if ($codeCommand) { $codeCommand.Source }),
+        (Join-Path $env:LOCALAPPDATA 'Programs/Microsoft VS Code/Code.exe'),
+        (Join-Path $env:ProgramFiles 'Microsoft VS Code/Code.exe'))
     $workspace = Join-Path $repositoryRoot 'DEPI Sessions/DEPI-Data-Engineering-Project.code-workspace'
     if (-not (Test-Path -LiteralPath $workspace)) { $workspace = $repositoryRoot }
-    if (-not $CheckOnly) { & $code.Source --reuse-window $workspace }
+    if (-not $CheckOnly) {
+        if ([IO.Path]::GetExtension($code) -eq '.cmd') { & $code --reuse-window $workspace }
+        else { Start-Process -FilePath $code -ArgumentList @('--reuse-window', ('"{0}"' -f $workspace)) -WindowStyle Normal }
+    }
     Write-Host "VS Code workspace: $workspace"
 }
 if ($Tool -in @('All','PowerBI')) {
-    $desktop = Join-Path $env:ProgramFiles 'Microsoft Power BI Desktop/bin/PBIDesktop.exe'
+    $desktop = Get-DesktopExecutable 'powerbi_exe' @((Join-Path $env:ProgramFiles 'Microsoft Power BI Desktop/bin/PBIDesktop.exe'))
     $report = Join-Path $projectRoot 'powerbi/FlightAnalytics.pbip'
     if (-not (Test-Path -LiteralPath $desktop) -or -not (Test-Path -LiteralPath $report)) { throw 'Power BI Desktop or the saved PBIP is missing.' }
     $openReport = $processes | Where-Object {

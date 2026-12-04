@@ -56,18 +56,24 @@ uses the same launcher. Both accept PowerShell switches:
 .\open_rahhal_project.cmd -CheckOnly
 .\open_rahhal_project.cmd
 .\open_rahhal_project.cmd -RefreshAnalytics
+.\open_rahhal_project.cmd -VerifyPowerBI
 .\open_rahhal_project.cmd -SkipBrowser
 ```
 
-- Default: start Docker if necessary, wait for the existing Compose services,
-  open the saved VS Code workspace, Talend workspace and Power BI report, then
-  open the portal, Airflow, Spark Master and HDFS web interfaces.
+- Default: open Docker Desktop, the saved VS Code workspace, Talend workspace
+  and Power BI report immediately. Resume and wait for the existing Compose
+  services, check the open Power BI model against the latest exports, then open
+  the portal, Airflow, Spark Master and HDFS web interfaces.
 - `-CheckOnly`: check desktop paths, Docker CLI and saved runtime dependencies
   without launching applications or starting containers. This does not validate
   pipeline execution or report refresh.
 - `-RefreshAnalytics`: after backend readiness, run and wait for the existing
-  six-task Airflow refresh before opening desktop tools. This executes the saved
+  six-task Airflow refresh. This executes the saved
   Talend export and Spark publication; accumulated history can take tens of minutes.
+- `-VerifyPowerBI`: require the imported model to match the latest exports;
+  missing/stale models make the launcher return a failure after opening the tools.
+  Default startup reports this condition as a warning so a report that is still
+  opening can finish loading. Refresh in Desktop and rerun the standalone check.
 - `-SkipBrowser`: omit browser tabs. Background worker tools such as Kafka,
   Hive and Spark are Compose services; they do not need individual desktop windows.
 
@@ -75,6 +81,9 @@ Local machine paths remain in ignored `outputs/local_desktop_paths.json`:
 `studio_exe`, `jdk_home`, `studio_workspace`. The workspace must contain
 `DEPI_FLIGHT_V03/process/flight_reference_etl_0.1.item`. Keep this file and the
 original workspace when restarting Windows. Do not reimport the job each time.
+Optional `docker_desktop_exe`, `powerbi_exe` and `vscode_exe` select installed
+applications. Otherwise common installation paths are detected, with `code` on
+PATH preferred for VS Code. Existing configured paths must exist.
 On a new computer, copy `scripts/local_desktop_paths.example.json` to
 `outputs/local_desktop_paths.json` and replace its example paths with actual
 installations. The launcher opens the repository folder in VS Code when the
@@ -105,6 +114,34 @@ separate explicit runs and are not repeated on startup.
 Errors identify the failed step and return a nonzero exit code; desktop tools
 are still attempted if another step fails. A mutex prevents simultaneous launcher
 runs. Backend details are logged to `outputs/resume_flight_project.log`.
+The complete startup transcript is `outputs/open_project.log`.
+
+## Verify the latest Power BI import
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File depi_flight_pipeline/scripts/verify_powerbi_refresh.ps1
+```
+
+The read-only verifier uses the ADOMD client bundled with the installed Windows
+Power BI Desktop. It discovers local Desktop engine ports, checks the loaded
+`AnalyticsFolder` parameter points to this project's exports, then queries DAX.
+No additional PowerShell modules or Python packages are needed. Classic Desktop
+must be open with `FlightAnalytics.pbip`; no cloud login is required.
+
+Inputs are the latest operational `manifest.json` and its CSV checksums, the
+prepared international CSV, the global Gold CSV and its own PASS run evidence.
+It reconciles operational rows/cancellations/collections, international reference
+count, global bookings/groups/collections/refunds/cancellations/routes/countries
+and run ID. A snapshot changed during verification is rejected. Multiple models
+bound to the same folder are ambiguous; pass `-Port <local engine port>` to select
+one. `-AllowNotReady` writes a warning rather than failing when a model is not
+ready or stale. Results are saved to ignored `outputs/powerbi_refresh_status.json`.
+
+This does not refresh or save Desktop, run a new scale benchmark or modify its
+model. After a new backend publication use Desktop Refresh, then run this check.
+The 4 December live-model check matched snapshot `20261204T115910350177Z`,
+50,865 operational bookings and the validated five-million global run. The
+Global Bookings page rendered 5M bookings and 8.0% cancellations.
 
 Validation: parse the three launcher PowerShell files, run `-CheckOnly` on the
 configured Windows installation, then run the launcher against the saved stack.
