@@ -6,7 +6,7 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["AnalyticsFolder","dim_airport","dim_passenger","dim_ticket","dim_payment","dim_flight","dim_weather","dim_date","fact_booking","scale_gold"]
+annotation PBI_QueryOrder = ["AnalyticsFolder","dim_airport","dim_passenger","dim_ticket","dim_payment","dim_flight","dim_weather","dim_date","fact_booking","scale_gold","global_gold"]
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
@@ -30,6 +30,5 @@ ref table LocalDateTable_44f7e2f7-c4f5-4536-9cf8-af4e904a864d
 ref table LocalDateTable_e0d34f96-6f7c-4dfd-9f49-1de37e1e0631
 ref table scale_gold
 ref table LocalDateTable_bef64810-b102-4c64-b3f9-d6c8561962b6
-
-
 ref table global_gold
+

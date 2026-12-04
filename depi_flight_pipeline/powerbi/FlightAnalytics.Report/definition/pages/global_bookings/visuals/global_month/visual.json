@@ -4,9 +4,9 @@
   "position": {
     "x": 20,
     "y": 265,
-    "width": 610,
-    "height": 240,
     "z": 0,
+    "height": 240,
+    "width": 610,
     "tabOrder": 0
   },
   "visual": {
@@ -26,7 +26,8 @@
                   "Property": "travel_month"
                 }
               },
-              "queryRef": "global_gold.travel_month"
+              "queryRef": "global_gold.travel_month",
+              "active": true
             }
           ]
         },

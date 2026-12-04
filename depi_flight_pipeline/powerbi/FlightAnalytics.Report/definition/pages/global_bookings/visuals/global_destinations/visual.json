@@ -4,9 +4,9 @@
   "position": {
     "x": 650,
     "y": 265,
-    "width": 605,
-    "height": 240,
     "z": 0,
+    "height": 240,
+    "width": 605,
     "tabOrder": 0
   },
   "visual": {
@@ -26,7 +26,8 @@
                   "Property": "destination_country"
                 }
               },
-              "queryRef": "global_gold.destination_country"
+              "queryRef": "global_gold.destination_country",
+              "active": true
             }
           ]
         },

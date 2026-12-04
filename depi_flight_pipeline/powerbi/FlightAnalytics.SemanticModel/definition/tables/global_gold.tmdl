@@ -1,101 +1,123 @@
 table global_gold
+	lineageTag: 66261dfb-fd2f-4382-acbe-b5323fd7b82c
 
 	measure 'Global Bookings' = SUM(global_gold[bookings])
 		formatString: #,0
+		lineageTag: 07877454-ba96-4e12-82ff-19eb45eaca75
 
 	measure 'Global Collected EGP' = SUM(global_gold[collected_egp])
 		formatString: #,0.00 "EGP"
+		lineageTag: 46f7d650-2aa7-43fc-a326-992b8ce399b2
 
 	measure 'Global Refunded EGP' = SUM(global_gold[refunded_egp])
 		formatString: #,0.00 "EGP"
+		lineageTag: 9f37579c-c3c8-43de-a0a4-40b893bb8791
 
 	measure 'Global Cancellation Rate' = DIVIDE(CALCULATE([Global Bookings],global_gold[booking_status]="Cancelled"),[Global Bookings])
 		formatString: 0.0%
+		lineageTag: 26a13b2c-44a0-4347-9880-91e81e50b9db
 
 	measure 'Global Routes' = DISTINCTCOUNT(global_gold[flight_id])
 		formatString: #,0
+		lineageTag: b8e3c5b7-5e5d-4d45-8719-96383623a0ac
 
 	column run_id
 		dataType: string
+		lineageTag: 212793b7-2902-4ca1-acbc-06538c0ba997
 		summarizeBy: none
 		sourceColumn: run_id
 
 	column travel_month
 		dataType: string
+		lineageTag: 5efe4642-0c49-44bd-9730-b39da2b6c31f
 		summarizeBy: none
 		sourceColumn: travel_month
 
 	column origin_airport_code
 		dataType: string
+		lineageTag: 930e2ec4-2ab6-48ca-97c6-cadfb993444e
 		summarizeBy: none
 		sourceColumn: origin_airport_code
 
 	column destination_airport_code
 		dataType: string
+		lineageTag: eb264174-f204-46cd-b1cc-ee3285906e90
 		summarizeBy: none
 		sourceColumn: destination_airport_code
 
 	column origin_country
 		dataType: string
+		lineageTag: 4dfc56e3-e729-4423-8899-353d98a572a9
 		summarizeBy: none
 		sourceColumn: origin_country
 
 	column destination_country
 		dataType: string
+		lineageTag: 296b9205-3157-487f-ac43-7b64cdf70845
 		summarizeBy: none
 		sourceColumn: destination_country
 
 	column origin_region
 		dataType: string
+		lineageTag: bed76795-571c-418c-9e01-71054bbcc832
 		summarizeBy: none
 		sourceColumn: origin_region
 
 	column destination_region
 		dataType: string
+		lineageTag: 8156bf01-a819-4a43-abc8-e6b4dea5941c
 		summarizeBy: none
 		sourceColumn: destination_region
 
 	column booking_status
 		dataType: string
+		lineageTag: 49a5c2c3-3834-49f2-82c4-96eea95cad7c
 		summarizeBy: none
 		sourceColumn: booking_status
 
 	column currency
 		dataType: string
+		lineageTag: c5af4287-982b-4b01-9618-96044496a5a2
 		summarizeBy: none
 		sourceColumn: currency
 
 	column flight_id
 		dataType: int64
+		lineageTag: 153a1282-3d3f-466a-9f99-e86662df34e9
 		summarizeBy: none
 		sourceColumn: flight_id
 
 	column bookings
 		dataType: int64
+		lineageTag: 4111c34a-7244-4200-bb18-70e30efb1f91
 		summarizeBy: none
 		sourceColumn: bookings
 
 	column total_fares
 		dataType: decimal
+		lineageTag: cd8dddb2-5c59-41bf-8ab7-91e5e5bb99d5
 		summarizeBy: none
 		sourceColumn: total_fares
 
 	column collected_egp
 		dataType: decimal
+		lineageTag: b9ff8d1c-8b2e-4481-a888-baf720e44e1a
 		summarizeBy: none
 		sourceColumn: collected_egp
 
 	column refunded_egp
 		dataType: decimal
+		lineageTag: ef5a23c5-afb6-419f-b5d6-c1b9434b32f0
 		summarizeBy: none
 		sourceColumn: refunded_egp
 
 	partition global_gold = m
 		mode: import
 		source =
-			let
-			    Source = Csv.Document(File.Contents(AnalyticsFolder & "global_powerbi/global_gold.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-			    Typed = Table.TransformColumnTypes(Headers, {{"run_id", type text}, {"travel_month", type text}, {"origin_airport_code", type text}, {"destination_airport_code", type text}, {"origin_country", type text}, {"destination_country", type text}, {"origin_region", type text}, {"destination_region", type text}, {"booking_status", type text}, {"currency", type text}, {"flight_id", Int64.Type}, {"bookings", Int64.Type}, {"total_fares", Currency.Type}, {"collected_egp", Currency.Type}, {"refunded_egp", Currency.Type}}, "en-US")
-			in
-			    Typed
+				let
+				    Source = Csv.Document(File.Contents(AnalyticsFolder & "global_powerbi/global_gold.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"run_id", type text}, {"travel_month", type text}, {"origin_airport_code", type text}, {"destination_airport_code", type text}, {"origin_country", type text}, {"destination_country", type text}, {"origin_region", type text}, {"destination_region", type text}, {"booking_status", type text}, {"currency", type text}, {"flight_id", Int64.Type}, {"bookings", Int64.Type}, {"total_fares", Currency.Type}, {"collected_egp", Currency.Type}, {"refunded_egp", Currency.Type}}, "en-US")
+				in
+				    Typed
+

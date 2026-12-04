@@ -4,9 +4,9 @@
   "position": {
     "x": 20,
     "y": 155,
-    "width": 615,
-    "height": 90,
     "z": 0,
+    "height": 90,
+    "width": 615,
     "tabOrder": 0
   },
   "visual": {
@@ -26,7 +26,8 @@
                   "Property": "run_id"
                 }
               },
-              "queryRef": "global_gold.run_id"
+              "queryRef": "global_gold.run_id",
+              "active": true
             }
           ]
         }
