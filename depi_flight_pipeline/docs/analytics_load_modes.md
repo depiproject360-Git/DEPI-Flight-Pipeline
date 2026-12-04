@@ -120,3 +120,39 @@ docker compose exec -T airflow-scheduler spark-submit --master "local[1]" --conf
 This tests real Spark/HDFS behavior using a local Spark executor; it does not
 claim distributed executor or full-DAG validation. The normal refresh commands
 above exercise the existing standalone Spark cluster through Airflow.
+
+## Verified on 4 December 2026
+
+Both real Airflow runs completed successfully through the standalone Spark
+cluster, HDFS/Hive and PostgreSQL:
+
+| Mode | Snapshot | Input events in this run | Committed partition 0 offset | Fact bookings |
+|---|---|---|---|---|
+| full | `20261204T181451382088Z` | 54,323 | 54,322 | 55,323 |
+| incremental | `20261204T182351005234Z` | 107 | 54,429 | 55,430 |
+
+Full run: `analytics_35918fae8f18449e83477ed92eb9d148`.
+Incremental run: `analytics_8d698ca8b1d148d3a0f2e7e3e4895a4c`.
+The incremental publisher changed exactly 107 fact rows and zero dimension rows;
+it did not rewrite the 55,323 existing facts. These continuously growing stream
+totals describe these snapshots, not fixed expected future counts.
+
+An independent PostgreSQL readback matched the manifest and refresh audit to
+the authoritative checkpoint, confirmed 55,430 facts and 55,430 distinct keys,
+13,648 cancellations and collected synthetic fares of 46,483,200.00 EGP. The
+committed offset increase was exactly 107, matching the incremental input count.
+The incremental snapshot's parent was the successful full snapshot.
+
+The first full build attempt failed because the initial candidate state path
+was directly under root-owned `/data`. No publication or checkpoint advancement
+occurred. The implementation now uses the Airflow-owned streaming project
+directory and checks access before scanning history; the same DAG's automatic
+retry then succeeded. No broad HDFS permission changes were needed.
+
+Five isolated PostgreSQL integration tests passed, as did the bounded
+Spark/HDFS offset/cancellation/partition/replay test. The 18 other component
+tests passed in the local environment (PostgreSQL tests were explicitly skipped
+there and were run successfully in the container instead). Python compilation,
+Airflow DAG import, local Markdown link targets, `pip check` and
+`git diff --check` passed. Power BI Desktop Refresh was not performed as part
+of this change; its CSV inputs now contain the successful incremental snapshot.
