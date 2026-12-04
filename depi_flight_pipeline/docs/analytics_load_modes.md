@@ -104,3 +104,19 @@ snapshots, orphan rejection, full replacement, and rollback of both data and
 checkpoint followed by a successful retry. These database tests alone do not
 establish a Spark/HDFS/DAG execution. Use the two refresh commands above for
 end-to-end verification and inspect `incoming_events`, offsets and the audit.
+
+The separate `tests/test_incremental_events_spark.py` uses the actual mart event
+selection function with bounded synthetic Spark SQL inputs and isolated HDFS
+Parquet state. It checks full baseline creation, skipping old offsets, updating
+a booking cancellation, a new Kafka partition, replay from an uncommitted
+checkpoint and a no-new-events run. It removes only its own UUID test directory.
+It is not executed by unittest discovery. From `airflow/`:
+
+```powershell
+docker compose cp ../tests/test_incremental_events_spark.py airflow-scheduler:/tmp/test_incremental_events_spark.py
+docker compose exec -T airflow-scheduler spark-submit --master "local[1]" --conf spark.driver.host=localhost --conf spark.driver.bindAddress=127.0.0.1 --conf spark.ui.enabled=false /tmp/test_incremental_events_spark.py
+```
+
+This tests real Spark/HDFS behavior using a local Spark executor; it does not
+claim distributed executor or full-DAG validation. The normal refresh commands
+above exercise the existing standalone Spark cluster through Airflow.

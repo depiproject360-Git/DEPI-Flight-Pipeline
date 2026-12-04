@@ -4,6 +4,8 @@ Full/incremental publication tests and their isolated PostgreSQL prerequisites
 are documented in [analytics load modes](../docs/analytics_load_modes.md#validation).
 `test_analytics_loading.py` skips explicitly without psycopg2 and
 `TEST_POSTGRES_DSN`; skips are not evidence of database validation.
+The separate `test_incremental_events_spark.py` runs with spark-submit, not
+unittest discovery; see the same guide for its isolated HDFS fixture commands.
 
 The scale contract boundary checks are included in unittest discovery.
 The actual distributed storage/reconciliation test is run separately with
