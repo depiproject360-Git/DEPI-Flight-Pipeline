@@ -7,6 +7,13 @@ for dependencies, input contracts, commands, validation and recovery limits.
 
 ## Private cold snapshot
 
+For reusable full/incremental data backups, use
+`backup_flight_data.ps1 -Mode full` or `-Mode incremental`. It waits for active
+analytics, captures cold Docker volumes and local data with chunk deduplication,
+and resumes the previously active services. See [data backups](../docs/data_backups.md)
+for scope, verification, offline reconstruction, dependencies and tests.
+The dated script below remains unchanged for its original delivery snapshot.
+
 `backup_flight_state.py` is the dated 3 December delivery backup. It requires
 Python 3.12 standard library, Docker CLI, the existing configured volumes and
 Windows PowerShell. Wait for analytics to finish, then run from the repository:

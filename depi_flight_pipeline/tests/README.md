@@ -1,5 +1,10 @@
 # Flight analytics verification
 
+The full/incremental backup chain has isolated roundtrip and failure tests in
+`test_flight_data_backup.py`, plus an opt-in real synthetic Docker volume test.
+See [backup validation](../docs/data_backups.md#validation); these tests do not
+stop the running project or claim a live disaster-recovery restore.
+
 Full/incremental publication tests and their isolated PostgreSQL prerequisites
 are documented in [analytics load modes](../docs/analytics_load_modes.md#validation).
 `test_analytics_loading.py` skips explicitly without psycopg2 and
