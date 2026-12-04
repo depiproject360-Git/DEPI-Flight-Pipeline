@@ -53,6 +53,8 @@ def publish(conn, manifest, export):
         cur.execute("SELECT pg_advisory_xact_lock(hashtext('flight_analytics_publish'))")
         state = read_state(cur)
         if state.get('snapshot_id') == manifest['snapshot_id']:
+            if state != manifest:
+                raise ValueError('Snapshot ID reused with different content')
             return 'already_committed'
         if state.get('snapshot_id') != manifest.get('parent_snapshot_id'):
             raise ValueError('Stale snapshot parent; rebuild from the committed checkpoint')

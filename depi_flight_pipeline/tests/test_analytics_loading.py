@@ -94,6 +94,10 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(changed['dim_passenger'], 1)
         self.assertEqual(changed['dim_flight'], 0)
         self.assertEqual(self.publish(manifest), 'already_committed')
+        collision = copy.deepcopy(manifest)
+        collision['incoming_events'] = 999
+        with self.assertRaisesRegex(ValueError, 'Snapshot ID reused'):
+            self.publish(collision)
         self.assertEqual(self.checkpoint()['snapshot_id'], 's2')
         self.assertTrue(all(n == 0 for n in self.publish(self.snapshot('s3', 'incremental', 's2')).values()))
         with self.conn, self.conn.cursor() as cur:
