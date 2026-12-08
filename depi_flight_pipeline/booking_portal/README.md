@@ -25,6 +25,11 @@ docker compose restart booking-portal
 ```
 
 The existing container mounts this code read-only and publishes only localhost.
+For an HTTPS reverse proxy, set `PORTAL_PUBLIC_HOST` to its exact public Host
+header (hostname, plus port only if nonstandard) and `PORTAL_COOKIE_SECURE=1`.
+The default continues to allow only the loopback hosts; arbitrary hostnames and
+suffix matches are rejected. The [Azure demo override](../deployment/azure/README.md)
+sets this value from the explicitly configured VM DNS name.
 For a fresh full stack use [the component setup](../README.md) and
 [Talend setup](../talend/README.md). To open the UI use
 `scripts/open_booking_portal.ps1` from the component root.
@@ -158,7 +163,7 @@ From `airflow/`:
 docker compose exec -T booking-portal python /opt/portal/test_portal.py
 ```
 
-12 integration tests create/drop an isolated `portal_test_<UUID>` database.
+13 integration tests create/drop an isolated `portal_test_<UUID>` database.
 They cover atomic rollback, concurrent capacity, duplicate payment delivery,
 HMAC/freshness/amount/currency tampering, cross-owner access, CSRF/cashier roles,
 HTTP checkout, cash receipts, expiry, failure/retry, cancellation/refund and

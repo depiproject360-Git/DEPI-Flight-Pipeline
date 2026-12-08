@@ -22,11 +22,14 @@ class PublicSyncTests(unittest.TestCase):
             (root / '.gitignore').write_text('outputs/\n.env\n')
             (root / 'depi_flight_pipeline/source.py').write_text('print(1)')
             (root / 'unrelated.txt').write_text('other component')
+            (root / 'start srvr.cmd').write_text('echo start')
+            (root / 'shutdown srvr.cmd').write_text('echo stop')
             (root / 'depi_flight_pipeline/.env').write_text('secret')
             (root / 'depi_flight_pipeline/outputs').mkdir()
             (root / 'depi_flight_pipeline/outputs/local.json').write_text('private')
             before = sync.git(root, 'status', '--porcelain')
-            self.assertEqual(set(sync.snapshot(root)), {'depi_flight_pipeline/source.py'})
+            self.assertEqual(set(sync.snapshot(root)), {'depi_flight_pipeline/source.py',
+                                                       'start srvr.cmd', 'shutdown srvr.cmd'})
             self.assertEqual(before, sync.git(root, 'status', '--porcelain'))
 
     def test_archive_credentials_rejected(self):
@@ -40,6 +43,12 @@ class PublicSyncTests(unittest.TestCase):
         for path in ('depi_flight_pipeline/.env', 'depi_flight_pipeline/outputs/db.csv', 'secret.pem'):
             with self.assertRaises(ValueError):
                 sync.check_file(path, b'example')
+
+    def test_cloud_credentials_rejected_even_if_tracked(self):
+        for path in ('depi_flight_pipeline/deployment/azure/azure.env',
+                     'deployment/azure/demo_access.txt', 'azure_demo_connection.json'):
+            with self.assertRaisesRegex(ValueError, 'Private cloud'):
+                sync.check_file(path, b'private configuration')
 
 
 if __name__ == '__main__':

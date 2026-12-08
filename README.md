@@ -15,8 +15,19 @@ kept locally; the repository includes the generator, validation evidence and
 the Power BI Gold model. See [international data and reproduction](depi_flight_pipeline/docs/global_bookings.md).
 
 This repository is publicly readable and downloadable. Public access does not
-grant permission to push changes. The running portal is local to the owner's
-computer; this GitHub link does not host the API, containers or live Power BI.
+grant permission to push changes. The source repository is separate from the
+on-demand Azure deployment. The protected booking portal runs on an Azure VM,
+and FlightAnalytics is published in Power BI Service. See the
+[Azure operating guide](depi_flight_pipeline/deployment/azure/README.md).
+
+## Architecture and Azure operation
+
+The current [architecture documentation](depi_flight_pipeline/docs/architecture/README.md)
+covers all six team responsibilities, system/data flows, deployment, security,
+validation and operating procedures. Use `start srvr.cmd` and `shutdown srvr.cmd`
+on the configured operator computer to start services or deallocate the VM.
+These launchers require private local connection settings and an authenticated
+Azure CLI; a fresh clone must follow the deployment guide first.
 
 ## Setup
 

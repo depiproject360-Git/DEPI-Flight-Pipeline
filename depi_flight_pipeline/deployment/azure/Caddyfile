@@ -1,0 +1,14 @@
+{$DEMO_HOST} {
+    basic_auth {
+        demo {$DEMO_PASSWORD_HASH}
+    }
+    handle_path /analytics/* {
+        @source_root path /
+        respond @source_root "Rahhal analytics source ready" 200
+        root * /srv/analytics
+        file_server
+    }
+    handle {
+        reverse_proxy booking-portal:8090
+    }
+}

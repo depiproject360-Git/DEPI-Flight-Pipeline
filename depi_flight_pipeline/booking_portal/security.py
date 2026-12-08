@@ -20,6 +20,11 @@ class ApiError(ValueError):
         self.status = status
 
 
+def is_allowed_host(host, port, public_host=''):
+    """Permit loopback development hosts and one explicitly configured public host."""
+    return host in (f'localhost:{port}', f'127.0.0.1:{port}') or bool(public_host and host == public_host)
+
+
 def load_secrets():
     """Read only two named settings, without executing or logging a local file."""
     path = Path(os.environ.get('PORTAL_SECRETS_FILE', Path(__file__).with_name('.env')))

@@ -24,7 +24,7 @@ from kafka import KafkaProducer
 from payments import PaymentService, SCHEMA as PAYMENT_SCHEMA, strict_body
 from security import (ApiError, CASHIER_KEY, WEBHOOK_SECRET, COOKIE_SECURE, LIMITER,
                       SESSION_SCHEMA, SESSION_SECONDS, cookie_token, cookie_header, token_hash,
-                      sign_notification)
+                      sign_notification, is_allowed_host)
 
 ROOT = Path(__file__).resolve().parent
 REFERENCE = Path(os.environ.get('FLIGHT_REFERENCE_DIR', '/opt/airflow/reference'))
@@ -287,7 +287,7 @@ class Handler(BaseHTTPRequestHandler):
     def guard(self):
         LIMITER.check(self.client_address[0])
         host = self.headers.get('Host', '')
-        if host not in (f'localhost:{self.server.server_port}', f'127.0.0.1:{self.server.server_port}'):
+        if not is_allowed_host(host, self.server.server_port, os.environ.get('PORTAL_PUBLIC_HOST', '')):
             raise ApiError(403, 'عنوان الخدمة غير مسموح')
 
     def require_session(self, cashier=False):

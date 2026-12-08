@@ -1,5 +1,11 @@
 # Flight analytics verification
 
+Azure demo packaging and credential boundaries can be checked without Azure or
+Docker: `.\.venv\Scripts\python.exe -m unittest discover -s depi_flight_pipeline/tests -p test_azure_demo.py -v`.
+The archive test explicitly skips when the actual Studio export is unavailable.
+These checks do not establish Azure deployment or a successful cloud DAG run;
+see the [cloud validation steps](../deployment/azure/README.md#validation-and-stopresume).
+
 The full/incremental backup chain has isolated roundtrip and failure tests in
 `test_flight_data_backup.py`, plus an opt-in real synthetic Docker volume test.
 See [backup validation](../docs/data_backups.md#validation); these tests do not

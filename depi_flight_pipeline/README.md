@@ -1,5 +1,14 @@
 # DEPI Flight Data Pipeline
 
+For the on-demand Azure student-credit demo, see the
+[Azure deployment guide](deployment/azure/README.md). The public portal and full
+seven-task cloud analytics DAG were verified on 7 December 2026.
+
+For initiative submission, see the [current architecture documentation](docs/architecture/README.md)
+with the six-member workstream allocation, Azure/Power BI integration and operating
+handover. The public source mirror includes deployment tools but excludes credentials
+and runtime databases.
+
 Public source mirror: [DEPI-Flight-Pipeline](https://github.com/depiproject360-Git/DEPI-Flight-Pipeline).
 It contains only the flight project; public viewing does not expose the running
 local services or grant write access. See [source synchronization](scripts/README.md#public-github-synchronization).

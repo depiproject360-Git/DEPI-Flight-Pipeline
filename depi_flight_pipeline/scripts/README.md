@@ -162,13 +162,13 @@ Successful launch/path checks are separate from DAG, Talend and Power BI validat
 ## Public GitHub synchronization
 
 `publish_github.py` mirrors saved, nonignored `depi_flight_pipeline/` files and
-`open_rahhal_project.cmd` into a separate public repository. It generates a root
+`open_rahhal_project.cmd`, `start srvr.cmd` and `shutdown srvr.cmd` into a separate public repository. It generates a root
 README and ignore file. Source checkout history and index are untouched. Deletions
 are mirrored too. Runtime outputs, local settings and credential files are excluded.
 Recognizable token patterns are rejected, including inside ZIP/Office/JAR files.
 This heuristic cannot detect arbitrary confidential content: keep it outside
 publishable source paths. GitHub public access permits viewing and downloading,
-without granting push access; the live portal remains local.
+without granting push access; the live portal is a separately protected Azure deployment.
 
 Ignored `outputs/public_github_sync.json` selects `remote`, `github_user`, `gh_exe`,
 `author_name`, `author_email`; no token is stored there. GitHub CLI uses the selected

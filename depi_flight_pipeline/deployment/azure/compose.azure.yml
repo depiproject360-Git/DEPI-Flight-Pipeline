@@ -1,0 +1,56 @@
+# Use with --project-directory airflow and the original Compose file first.
+services:
+  postgres:
+    environment:
+      POSTGRES_PASSWORD: ${DEMO_DB_PASSWORD:?Generate azure.env first}
+  booking-portal:
+    environment:
+      PGPASSWORD: ${DEMO_DB_PASSWORD:?Generate azure.env first}
+      PORTAL_COOKIE_SECURE: "1"
+      PORTAL_PUBLIC_HOST: ${DEMO_HOST:?Set the Azure public DNS name}
+      PORTAL_SECRETS_FILE: /nonexistent
+      PORTAL_CASHIER_KEY: ${DEMO_CASHIER_KEY:?Generate azure.env first}
+      PAYMENT_WEBHOOK_SECRET: ${DEMO_WEBHOOK_SECRET:?Generate azure.env first}
+  airflow-init:
+    environment: &cloud_environment
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:${DEMO_DB_PASSWORD:?Generate azure.env first}@postgres/airflow
+      AIRFLOW__CORE__FERNET_KEY: ${DEMO_FERNET_KEY:?Generate azure.env first}
+      AIRFLOW__WEBSERVER__SECRET_KEY: ${DEMO_AIRFLOW_SECRET:?Generate azure.env first}
+      AIRFLOW__SCHEDULER__USE_JOB_SCHEDULE: "false"
+      FLIGHT_POSTGRES_ADMIN_DSN: dbname=postgres user=airflow password=${DEMO_DB_PASSWORD:?Generate azure.env first} host=postgres
+    command:
+      - bash
+      - -ec
+      - >-
+        airflow db migrate;
+        airflow users create --username demo --password '${DEMO_ADMIN_PASSWORD:?Generate azure.env first}' --firstname DEPI --lastname Demo --role Admin --email demo@example.invalid ||
+        airflow users reset-password --username demo --password '${DEMO_ADMIN_PASSWORD:?Generate azure.env first}'
+  airflow-webserver:
+    environment: *cloud_environment
+  airflow-scheduler:
+    environment: *cloud_environment
+  gateway:
+    image: caddy:2.10.2-alpine
+    environment:
+      DEMO_HOST: ${DEMO_HOST:?Set the Azure public DNS name}
+      DEMO_PASSWORD_HASH: ${DEMO_PASSWORD_HASH:?Generate azure.env first}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ../deployment/azure/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../outputs/powerbi_cloud:/srv/analytics:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      booking-portal:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  caddy-data:
+  caddy-config:
+
+networks:
+  default:
+    name: rahhal-azure-demo-network

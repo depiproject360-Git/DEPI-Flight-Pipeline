@@ -36,6 +36,8 @@ def git(directory, *args):
 
 def check_file(name, data, depth=0):
     parts = Path(name).parts
+    if Path(name).name.lower() in ('azure.env', 'demo_access.txt', 'azure_demo_connection.json'):
+        raise ValueError(f'Private cloud configuration rejected: {name}')
     if any(p.lower() in ('.env', '.venv', 'outputs', 'logs', '.git', '__pycache__')
            or p.lower().startswith('.env.') for p in parts):
         raise ValueError(f'Private/runtime path rejected: {name}')
@@ -58,7 +60,8 @@ def check_file(name, data, depth=0):
 
 def snapshot(root):
     names = git(root, 'ls-files', '--cached', '--others', '--exclude-standard', '-z',
-                '--', 'depi_flight_pipeline', 'open_rahhal_project.cmd').decode().split('\0')
+                '--', 'depi_flight_pipeline', 'open_rahhal_project.cmd',
+                'start srvr.cmd', 'shutdown srvr.cmd').decode().split('\0')
     files = {}
     for name in sorted(set(filter(None, names))):
         path = root / name
@@ -131,7 +134,7 @@ def publish(root, config, scan_only=False):
         else:
             git(target, 'symbolic-ref', 'HEAD', 'refs/heads/main')
         files['README.md'] = (root / 'depi_flight_pipeline/scripts/public_readme.md').read_bytes()
-        files['.gitignore'] = b'outputs/\n.venv/\n.env\n.env.*\n__pycache__/\n*.py[cod]\n**/.pbi/cache.abf\n**/.pbi/localSettings.json\n'
+        files['.gitignore'] = b'outputs/\n.venv/\n.env\n.env.*\n__pycache__/\n*.py[cod]\n**/.pbi/cache.abf\n**/.pbi/localSettings.json\ndeployment/azure/azure.env\n**/azure.env\n**/demo_access.txt\n.local-validation/\n.local-backups/\n'
         # Only previously published source paths are removed; preserve .git.
         for name in git(target, 'ls-files', '-z').decode().split('\0'):
             if name and name not in files:
