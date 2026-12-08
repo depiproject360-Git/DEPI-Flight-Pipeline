@@ -6,6 +6,10 @@ Prepared on 8 December 2026 using the supplied **Azure Data Engineering – Grad
 - [PDF backup](rahhal_graduation_defense.pdf)
 - [Arabic rehearsal guide](speaker_guide_ar.md)
 - [Arabic rehearsal guide in Word](speaker_guide_ar.docx)
+- [Complete Egyptian Arabic team leader guide in Word](team_leader_complete_guide_ar.docx)
+- [Complete team leader guide PDF](team_leader_complete_guide_ar.pdf)
+
+The complete team leader guide starts with Ahmed Mosaad's speaking slides, followed by the project roadmap, a five-figure architecture walkthrough, a worked booking/cancellation example, tool choices, Docker/Azure deployment, operation, recovery and defense questions. It contains 25 reviewed pages and uses the 8 December 2026 architecture baseline; its illustrative booking example is separate from the recorded cloud snapshot.
 
 The 20 slides take approximately 19–20 minutes before questions. Slide text is English. Every slide includes its presenter name and Arabic speaker notes, timing, handoff cues and evidence references. In PowerPoint, use **View → Notes** to rehearse, or **Slide Show → Use Presenter View** when presenting.
 
