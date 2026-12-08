@@ -20,6 +20,18 @@ The 20 slides take approximately 19–20 minutes before questions. Slide text is
 
 These are speaking assignments for this deck, rather than a claim about authorship of each repository file. They supersede the older rehearsal sequence for this presentation.
 
+## Individual Egyptian Arabic speaking scripts
+
+Each Word file contains the speaker's slide-by-slide script and timings, technical explanations for rehearsal, handoffs, three anticipated questions with suggested answers, and preparation cues. The explanation and question sections are preparation material, not additional speech to read within the slide timings.
+
+- [Ahmed Mosaad](ahmed_mosaad_script_ar.docx)
+- [Ahmed Sayed](ahmed_sayed_script_ar.docx)
+- [Fathy Ebrahim](fathy_ebrahim_script_ar.docx)
+- [Ebrahim Nawara](ebrahim_nawara_script_ar.docx)
+- [Rawan Wahby](rawan_wahby_script_ar.docx)
+- [Engy Abdelwahab](engy_abdelwahab_script_ar.docx)
+- [All six Word files in one ZIP](team_scripts_ar.zip)
+
 ## Evidence and demonstration preparation
 
 The technical baseline is [the architecture source](../../docs/architecture/architecture_source.md). The cloud snapshot checked on 8 December contains 1,075 synthetic operational bookings. The five-million-booking benchmark is a separate local workload. Slide 14 is an editable summary reconstructed from the verified cloud CSV export, rather than a screenshot of Power BI.
