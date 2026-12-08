@@ -5,19 +5,12 @@
 
 
 | الشرائح | المتحدث | الجزء |
-
 | --- | --- | --- |
-
 | 1–5، 16، 20 | Ahmed Mosaad | المقدمة والأهداف، Azure، والديمو والختام |
-
 | 6–8 | Ahmed Sayed | الأدوات، المعمارية، ودخول الأحداث |
-
 | 9–11 | Fathy Ebrahim | Spark والـbenchmarks والـstar schema |
-
 | 12–13 | Ebrahim Nawara | Talend وAirflow والتحميل والاسترجاع |
-
 | 14–15 | Rawan Wahby | Power BI والتقرير السحابي |
-
 | 17–19 | Engy Abdelwahab | الأمان والاختبارات والنتائج والدروس |
 
 
