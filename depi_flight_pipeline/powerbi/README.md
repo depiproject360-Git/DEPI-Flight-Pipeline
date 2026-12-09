@@ -1,5 +1,8 @@
 # Flight analytics Power BI report
 
+For the Egyptian Arabic walkthrough of all four pages, metrics, filters and a
+defense presentation script, see [شرح التقرير](report_explanation_eg.md).
+
 ## International synthetic bookings (3 December 2026)
 
 The additive `global_gold` table and **Global Bookings - Synthetic** page import
