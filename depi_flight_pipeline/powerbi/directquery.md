@@ -96,6 +96,12 @@ A separate read-only SQL query on Azure returned 11,772 bookings and 2,770
 cancellations on that date. These values describe the inspected mart snapshot,
 not a successfully queried or refreshed Power BI report.
 
+Microsoft standard gateway version 3000.342.5 was installed on this Windows host
+on 10 December 2026. Its installer had a valid Microsoft Corporation signature,
+completed with exit code `0x0` without a restart, and `PBIEgwService` was Running.
+Account sign-in, gateway registration and semantic model binding remain separate
+required steps; service readiness alone does not establish cloud connectivity.
+
 ## Freshness and verification
 
 DirectQuery queries the latest **committed analytics mart**, not the booking
