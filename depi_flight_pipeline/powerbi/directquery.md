@@ -51,6 +51,51 @@ Publish as a separate report initially and bind its semantic model to the gatewa
 The Windows host, gateway, private connection and Azure VM must remain available
 while viewers query the report. This is not configured by the generator.
 
+### Current Windows gateway host
+
+Dependencies: Windows OpenSSH client (`ssh.exe`), Windows PowerShell 5.1,
+ScheduledTasks module, the existing operator SSH key/pinned host configuration,
+and the Microsoft standard gateway installed with administrator privileges.
+The tunnel uses the currently signed-in operator's account; the gateway retains
+its normal Windows service identity.
+
+`deployment/azure/run_gateway_tunnel.ps1` supervises the private connection on
+`127.0.0.1:15432`, retries every 15 seconds after SSH exits, and checks the pinned
+host key. It reads the ignored `outputs/azure_demo_connection.json` and uses an
+operator-owned key at `.local-validation/azure_access/gateway_rsa` (repository
+root), accessible only to that Windows account. Prepare that restricted key copy
+from the existing operator key; do not change or commit the original key.
+
+From a PowerShell terminal at the repository root, register and start the task:
+
+```powershell
+powershell.exe -NoProfile -File depi_flight_pipeline/deployment/azure/install_gateway_tunnel.ps1
+Get-ScheduledTask -TaskName 'DEPI Power BI Azure Database Tunnel'
+```
+
+The installer refuses to replace an existing task. The task runs as the current
+interactive Windows account with limited privileges and starts at sign-in.
+It does not run before sign-in or after sign-out; keep the account signed in
+and the PC awake while using this demo gateway. Locking the screen is fine.
+To stop and remove this specific task:
+
+```powershell
+powershell.exe -NoProfile -File depi_flight_pipeline/deployment/azure/install_gateway_tunnel.ps1 -Remove
+```
+
+The existing Docker PostgreSQL endpoint currently reports no native TLS support.
+The remote hop is encrypted by SSH. For this **loopback-only** gateway source,
+configure the connector's database encryption option accordingly; do not apply
+that setting to a direct network database connection. Match the semantic model's
+server string `localhost:15432` and database `flight_analytics` exactly.
+
+On 10 December 2026 the task was registered on the selected Windows machine and
+a PostgreSQL protocol handshake succeeded through the loopback tunnel. This
+establishes transport only, not database login or Power BI query validation.
+A separate read-only SQL query on Azure returned 11,772 bookings and 2,770
+cancellations on that date. These values describe the inspected mart snapshot,
+not a successfully queried or refreshed Power BI report.
+
 ## Freshness and verification
 
 DirectQuery queries the latest **committed analytics mart**, not the booking
