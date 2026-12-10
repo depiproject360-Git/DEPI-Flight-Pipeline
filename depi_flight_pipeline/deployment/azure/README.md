@@ -1,5 +1,10 @@
 # Azure student-credit demo deployment
 
+For the PostgreSQL DirectQuery candidate and the Windows gateway required to
+connect Power BI Service to this private VM database, see
+[DirectQuery setup](../../powerbi/directquery.md). The generator prepares files;
+it does not change the currently published Import report.
+
 Maintained for the DEPI flight team. This is an on-demand, single-VM demonstration
 of the existing Docker stack, not a highly available production deployment.
 The public HTTPS portal and complete seven-task analytics DAG were verified on

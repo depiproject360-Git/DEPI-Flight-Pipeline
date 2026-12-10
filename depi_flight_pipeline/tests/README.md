@@ -1,5 +1,10 @@
 # Flight analytics verification
 
+DirectQuery generator preservation/failure checks:
+`.\.venv\Scripts\python.exe -m unittest discover -s depi_flight_pipeline/tests -p test_powerbi_directquery.py -v`.
+These do not execute Power BI or validate a gateway; follow the
+[DirectQuery validation steps](../powerbi/directquery.md#freshness-and-verification).
+
 Azure demo packaging and credential boundaries can be checked without Azure or
 Docker: `.\.venv\Scripts\python.exe -m unittest discover -s depi_flight_pipeline/tests -p test_azure_demo.py -v`.
 The archive test explicitly skips when the actual Studio export is unavailable.

@@ -1,5 +1,10 @@
 # Flight analytics Power BI report
 
+For the additive local/Azure PostgreSQL DirectQuery candidate, prerequisites,
+gateway requirements and verification, see [DirectQuery setup](directquery.md).
+The existing saved and published reports below remain Import until a candidate
+is validated and published.
+
 For the Egyptian Arabic walkthrough of all four pages, metrics, filters and a
 defense presentation script, see [شرح التقرير](report_explanation_eg.md).
 
